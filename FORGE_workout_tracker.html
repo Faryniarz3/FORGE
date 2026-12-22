@@ -855,6 +855,62 @@ select.input { appearance: none; }
   font-size: 13px;
   gap: 10px;
 }
+/* LIVE TAB */
+#page-live button { font-family:'DM Sans',sans-serif; cursor:pointer; color:var(--text); touch-action:manipulation; }
+.lv-sec { padding:20px; }
+.lv-sec + .lv-sec { padding-top:0; }
+.lv-h { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:0.04em; line-height:1.1; min-width:0; }
+.lv-sub, .lv-item-sub { font-size:14px; color:#a8a8a8; line-height:1.45; }
+.lv-sub { margin:4px 0 14px; }
+.lv-label { font-size:13px; color:#a8a8a8; margin:16px 0 6px; }
+.lv-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.lv-btns { display:flex; gap:8px; }
+.lv-grid2, .lv-grid3, .lv-grid4, .lv-grid5 { display:grid; gap:8px; margin-bottom:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.lv-grid3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.lv-grid4 { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:0; }
+.lv-grid5 { grid-template-columns:repeat(5,minmax(0,1fr)); }
+.lv-tile, .lv-num, .lv-rir, .lv-pm { background:var(--surface); border:1px solid var(--border); border-radius:10px; min-height:52px; font-size:16px; }
+.lv-num { font-size:20px; font-weight:500; }
+.lv-rir { padding:8px 4px; }
+.lv-rir-l { font-size:14px; font-weight:500; }
+.lv-rir-s { font-size:12px; color:#a8a8a8; }
+.lv-pm { min-height:48px; min-width:48px; background:var(--surface2); }
+#page-live .lv-tile.on, #page-live .lv-num.on { background:var(--accent); border-color:var(--accent); color:#000; }
+.lv-rir.on { background:#2b2f14; border-color:var(--accent); }
+.lv-item { width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px; text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:8px; min-height:60px; }
+.lv-item.done { border-color:rgba(71,255,138,0.4); }
+.lv-item.done .lv-tag { color:var(--success); }
+.lv-item-main { min-width:0; flex:1; }
+.lv-item-title { font-size:16px; font-weight:500; }
+.lv-tag { font-size:13px; color:var(--accent); flex:none; }
+#page-live .lv-btn { width:100%; min-height:54px; border:none; border-radius:10px; background:var(--accent); color:#000; font-size:17px; font-weight:500; margin-top:12px; }
+#page-live .lv-tall { min-height:88px; font-size:22px; }
+.lv-btn2 { width:100%; min-height:50px; border:1px solid #444; border-radius:10px; background:none; font-size:16px; margin-top:8px; }
+#page-live .lv-link { width:100%; min-height:44px; background:none; border:none; color:#a8a8a8; font-size:14px; margin-top:8px; }
+#page-live .lv-back { background:none; border:none; color:#a8a8a8; font-size:15px; min-height:44px; padding:0 12px 0 0; }
+.lv-small { background:var(--surface2); border:1px solid #444; border-radius:8px; min-height:40px; padding:0 14px; font-size:14px; flex:none; }
+.lv-setno { font-size:16px; color:var(--accent); margin:2px 0 14px; }
+.lv-weight, .lv-done, .lv-run { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+.lv-weight .lv-label { margin-top:0; text-align:center; }
+.lv-weight-input { width:100%; background:none; border:none; outline:none; color:var(--text); text-align:center; font-family:'Bebas Neue',sans-serif; font-size:72px; line-height:1; margin-bottom:10px; -moz-appearance:textfield; }
+.lv-weight-input:focus { color:var(--accent); }
+.lv-weight-input::-webkit-inner-spin-button { -webkit-appearance:none; }
+.lv-step { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px; margin-top:12px; }
+.lv-step .lv-label { margin:0 0 6px; text-align:center; }
+.lv-step-val { font-family:'Bebas Neue',sans-serif; font-size:24px; }
+.lv-big { font-family:'Bebas Neue',sans-serif; font-size:32px; text-align:center; margin:10px 0; }
+.lv-clock { font-family:'Bebas Neue',sans-serif; font-size:112px; line-height:1; text-align:center; color:var(--accent); margin:24px 0 32px; }
+.lv-rest { position:sticky; top:0; z-index:20; background:var(--surface2); border-bottom:1px solid var(--border); padding:calc(var(--safe-top) + 8px) 20px 10px; }
+.lv-rest-label { font-size:14px; color:#a8a8a8; margin-right:10px; }
+.lv-rest-count { font-family:'Bebas Neue',sans-serif; font-size:32px; color:var(--accent); }
+.lv-rest.done .lv-rest-count { color:var(--success); }
+.lv-track { height:6px; border-radius:3px; background:#333; overflow:hidden; margin-top:8px; }
+.lv-fill { height:100%; background:var(--accent); border-radius:3px; }
+.lv-track-run { height:10px; border-radius:5px; margin:8px 0 10px; }
+.lv-track-run .lv-fill { background:var(--accent3); }
+.lv-run-miles { font-family:'Bebas Neue',sans-serif; font-size:48px; line-height:1.1; color:var(--accent3); }
+.lv-run-miles span { font-size:22px; color:#a8a8a8; }
+
 </style>
 </head>
 <body>
@@ -1047,181 +1103,9 @@ select.input { appearance: none; }
 <div id="page-live" class="page">
   <div class="header">
     <div class="logo">LIVE</div>
-    <button id="live-end-btn" onclick="liveGoToSummary()" style="display:none;background:none;border:1px solid var(--border);border-radius:6px;color:var(--text3);font-family:'DM Mono',monospace;font-size:10px;padding:5px 10px;cursor:pointer">End Session</button>
+    <button id="live-end-btn" class="lv-small" onclick="liveGoToSummary()" style="display:none">Finish</button>
   </div>
-
-  <!-- START SCREEN -->
-  <div id="ls-start">
-    <div style="padding:0 20px 16px">
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);margin-bottom:16px">Load a saved session or start fresh</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px">
-        <button onclick="liveSetStartMode('planned')" id="live-tab-planned" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 8px;cursor:pointer;text-align:center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" id="live-icon-planned"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-top:6px;letter-spacing:0.06em" id="live-lbl-planned">PLANNED</div>
-        </button>
-        <button onclick="liveSetStartMode('program')" id="live-tab-program" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 8px;cursor:pointer;text-align:center">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5" id="live-icon-program"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-          <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-top:6px;letter-spacing:0.06em" id="live-lbl-program">PROGRAM</div>
-        </button>
-      </div>
-      <div id="live-start-list" style="margin-bottom:14px"></div>
-      <div id="live-start-preview" style="display:none;margin-bottom:14px"></div>
-      <button id="live-launch-loaded" onclick="liveLaunchLoaded()" style="display:none;width:100%;background:var(--accent);border:none;border-radius:10px;padding:13px;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000;margin-bottom:8px">▶ START SESSION</button>
-      <button onclick="liveLaunchBlank()" style="width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:13px;font-family:'DM Mono',monospace;font-size:13px;cursor:pointer;color:var(--text3)">+ Start Blank</button>
-    </div>
-  </div>
-
-  <!-- ADD EXERCISE SCREEN -->
-  <div id="ls-add" style="display:none">
-    <div id="ls-completed-log" style="display:none;padding:0 20px 14px"></div>
-    <div style="padding:40px 20px;text-align:center">
-      <div style="width:56px;height:56px;border-radius:50%;border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;margin-bottom:14px">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg>
-      </div>
-      <div id="ls-add-title" style="font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--text3);letter-spacing:0.08em;margin-bottom:6px">ADD YOUR FIRST EXERCISE</div>
-      <div id="ls-add-hint" style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)">Tap below to begin</div>
-    </div>
-    <div style="padding:0 20px 20px;display:flex;flex-direction:column;gap:8px">
-      <button onclick="liveShowVaultPicker()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:14px;font-family:'DM Mono',monospace;font-size:14px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000">+ ADD EXERCISE FROM VAULT</button>
-      <button onclick="liveGoToSummary()" style="width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:13px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;cursor:pointer;color:var(--text3)">Finish Session →</button>
-    </div>
-  </div>
-
-  <!-- VAULT PICKER SCREEN -->
-  <div id="ls-vault" style="display:none;padding:0 20px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px">
-      <button onclick="liveBackFromVault()" style="background:none;border:none;color:var(--text3);cursor:pointer;padding:0;font-size:20px">←</button>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.08em;color:var(--accent)">Select Exercise</div>
-    </div>
-    <input type="text" id="ls-vault-search" placeholder="Search..." oninput="liveFilterVault(this.value)" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:14px;margin-bottom:12px;box-sizing:border-box">
-    <div id="ls-vault-results"></div>
-  </div>
-
-  <!-- EXERCISE SETUP SCREEN -->
-  <div id="ls-setup" style="display:none;padding:0 20px">
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px">
-      <button onclick="liveShowVaultPicker()" style="background:none;border:none;color:var(--text3);cursor:pointer;padding:0;font-size:20px">←</button>
-      <div id="ls-setup-name" style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.06em;color:var(--text)"></div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:5px">TARGET SETS</div>
-        <input type="number" id="ls-setup-sets" value="3" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:18px;text-align:center;box-sizing:border-box">
-      </div>
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:5px">REST (SEC)</div>
-        <input type="number" id="ls-setup-rest" value="45" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:18px;text-align:center;box-sizing:border-box">
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px">
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:5px">WEIGHT (LBS)</div>
-        <input type="number" id="ls-setup-w" placeholder="0" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:18px;text-align:center;box-sizing:border-box">
-      </div>
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:5px">REPS</div>
-        <input type="number" id="ls-setup-r" placeholder="0" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:18px;text-align:center;box-sizing:border-box">
-      </div>
-    </div>
-    <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3);text-align:center;margin-bottom:16px">Enter Set 1 weight & reps to begin</div>
-    <button onclick="liveLockIn()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:14px;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000">✓ LOCK IN & START</button>
-  </div>
-
-  <!-- LIVE SET SCREEN -->
-  <div id="ls-live" style="display:none">
-    <div style="padding:0 20px 12px;border-bottom:1px solid var(--border);margin-bottom:14px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px">
-        <div style="display:flex;align-items:center;gap:8px">
-          <div id="ls-ex-name" style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.06em;color:var(--text)"></div>
-          <button onclick="openExerciseHistory(document.getElementById('ls-ex-name').textContent)" style="background:none;border:none;color:var(--text3);cursor:pointer;padding:4px">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </button>
-        </div>
-        <div id="ls-set-badge" style="font-family:'DM Mono',monospace;font-size:10px;color:var(--accent);background:rgba(232,255,71,0.1);padding:3px 8px;border-radius:4px"></div>
-      </div>
-      <div id="ls-target" style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3)"></div>
-    </div>
-    <div style="padding:0 20px">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:8px">CURRENT SET</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-          <div>
-            <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text2);margin-bottom:4px">WEIGHT (LBS)</div>
-            <input type="number" id="ls-w" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:22px;text-align:center;box-sizing:border-box;font-family:'Bebas Neue',sans-serif">
-          </div>
-          <div>
-            <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text2);margin-bottom:4px">REPS</div>
-            <input type="number" id="ls-r" style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px;color:var(--text);font-size:22px;text-align:center;box-sizing:border-box;font-family:'Bebas Neue',sans-serif">
-          </div>
-        </div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:12px">
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:8px">SET HISTORY</div>
-        <div id="ls-history"><div style="color:var(--text3);font-family:'DM Mono',monospace;font-size:11px;text-align:center;padding:4px 0">No sets yet</div></div>
-      </div>
-      <div>
-        <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:8px">UP NEXT</div>
-        <div id="ls-upcoming"></div>
-      </div>
-    </div>
-    <!-- Rest timer bar -->
-    <div id="ls-rest-bar" style="display:none;background:var(--surface);border-top:1px solid var(--border);padding:10px 20px;margin-top:12px">
-      <div style="display:flex;align-items:center;gap:10px">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3)">REST</div>
-        <div id="ls-rest-count" style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--accent);letter-spacing:0.05em;min-width:32px"></div>
-        <div style="flex:1;background:var(--surface2);border-radius:4px;height:4px;overflow:hidden">
-          <div id="ls-rest-fill" style="height:100%;background:var(--accent);border-radius:4px;transition:width 1s linear"></div>
-        </div>
-        <button onclick="liveEditRest()" style="background:none;border:1px solid var(--border);border-radius:5px;color:var(--text3);font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;cursor:pointer">Edit</button>
-      </div>
-    </div>
-    <div style="padding:12px 20px 20px">
-      <button onclick="liveCompleteSet()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:14px;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000">✓ COMPLETE SET</button>
-    </div>
-  </div>
-
-  <!-- RIR SCREEN -->
-  <div id="ls-rir" style="display:none;padding:20px">
-    <div style="text-align:center;margin-bottom:18px">
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:0.08em;color:var(--text);margin-bottom:4px">Reps In Reserve</div>
-      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--text3)">How many more reps could you have done?</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:16px" id="ls-rir-grid"></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-      <button onclick="liveNextExercise()" style="background:none;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;cursor:pointer;color:var(--text3)">Next Exercise</button>
-      <button id="ls-gen-btn" onclick="liveGenerateNext()" disabled style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.06em;cursor:pointer;color:var(--text3)">Next Set</button>
-    </div>
-  </div>
-
-  <!-- SUMMARY SCREEN -->
-  <div id="ls-summary" style="display:none;padding:0 20px 20px">
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:0.06em;color:var(--text);margin-bottom:14px">Session Summary</div>
-    <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:5px">WORKOUT NAME</div>
-    <input type="text" id="ls-summary-name" placeholder="e.g. Monday Push" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:15px;box-sizing:border-box;margin-bottom:10px">
-    <div style="font-family:'DM Mono',monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:5px">DATE</div>
-    <input type="date" id="ls-summary-date" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:13px;box-sizing:border-box;margin-bottom:14px">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
-      <div class="stat-card"><div id="ls-stat-sets" class="stat-value">0</div><div class="stat-label">Total Sets</div></div>
-      <div class="stat-card"><div id="ls-stat-vol" class="stat-value">0</div><div class="stat-label">Volume (lbs)</div></div>
-    </div>
-    <div id="ls-summary-list" style="margin-bottom:16px"></div>
-    <button onclick="liveSaveSession()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:14px;font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000;margin-bottom:8px">✓ SAVE & LOG</button>
-    <button onclick="liveDiscardSession()" style="width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:12px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;cursor:pointer;color:var(--text3)">Discard</button>
-  </div>
-
-  <!-- SAVED SCREEN -->
-  <div id="ls-saved" style="display:none;padding:40px 20px;text-align:center">
-    <div style="width:60px;height:60px;border-radius:50%;background:rgba(232,255,71,0.1);border:1px solid rgba(232,255,71,0.3);display:inline-flex;align-items:center;justify-content:center;margin-bottom:18px">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-    </div>
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.08em;color:var(--text);margin-bottom:6px">Workout Saved!</div>
-    <div id="ls-saved-name" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);margin-bottom:4px"></div>
-    <div id="ls-saved-stats" style="font-family:'DM Mono',monospace;font-size:12px;color:var(--text3);margin-bottom:28px"></div>
-    <button onclick="liveGoToLog()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:13px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.08em;cursor:pointer;color:#000;margin-bottom:8px">View in Log</button>
-    <button onclick="liveReset()" style="width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:11px;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.08em;cursor:pointer;color:var(--text3)">Start New Session</button>
-  </div>
-
+  <div id="live-root"></div>
 </div>
 
 
@@ -1755,7 +1639,7 @@ function showPage(name) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
-  document.getElementById('nav-' + name).classList.add('active');
+  document.getElementById('nav-' + name)?.classList.add('active');
   if (name === 'dashboard') runDataReset();
   renderDashboard();
   prefillGitHubSettings();
@@ -1862,6 +1746,12 @@ const SPECIAL_EXERCISES = {
     label: 'Treadmill',
     defaultMetrics: ['duration_min','duration_sec','speed_mph','incline_pct','miles'],
     allMetrics: ['duration_min','duration_sec','speed_mph','incline_pct','miles']
+  },
+  'outdoor run': {
+    type: 'treadmill',
+    label: 'Outdoor Run',
+    defaultMetrics: ['duration_min','duration_sec','speed_mph','miles'],
+    allMetrics: ['duration_min','duration_sec','speed_mph','miles']
   },
   peloton: {
     type: 'peloton',
@@ -2942,7 +2832,7 @@ function renderPRs() {
         <div class="history-content">
           <div class="history-title">${pr.name} <span class="pr-badge">PR</span></div>
           <div class="history-detail" style="font-family:DM Mono,monospace;font-size:13px;color:var(--accent)">
-            ${pr.weight} lbs × ${pr.reps} reps
+            ${pr.weight ? pr.weight + ' lbs × ' + pr.reps + ' reps' : 'Bodyweight × ' + pr.bwReps + ' reps'}
           </div>
         </div>
       </div>
@@ -3755,584 +3645,586 @@ function joinAsSuperset(blockAId, blockBId) {
 
 // ============================================================
 // LIVE WORKOUT
+// Flow: pick a muscle group (or a plan) → pick exercises in any order →
+// choose weight → start set → finish set → enter reps → rest.
+// The session in progress is stored under `liveDraft`, so switching tabs
+// or reloading does not lose it.
 // ============================================================
 const LIVE_RIR_OPTS = [
-  {label:'0 RIR',   sub:'Absolute max',  color:'#ff4747'},
-  {label:'1-2 RIR', sub:'Near failure',  color:'#ff6b35'},
-  {label:'3-4 RIR', sub:'Hard',          color:'#ffb74d'},
-  {label:'5-6 RIR', sub:'Moderate',      color:'#e8ff47'},
-  {label:'7-8 RIR', sub:'Easy',          color:'#47ff8a'},
-  {label:'9+ RIR',  sub:'Very easy',     color:'#47c8ff'},
+  {label:'0 RIR',   sub:'Max effort',   color:'#ff4747'},
+  {label:'1-2 RIR', sub:'Near failure', color:'#ff6b35'},
+  {label:'3-4 RIR', sub:'Hard',         color:'#ffb74d'},
+  {label:'5-6 RIR', sub:'Moderate',     color:'#e8ff47'},
+  {label:'7-8 RIR', sub:'Easy',         color:'#47ff8a'},
+  {label:'9+ RIR',  sub:'Very easy',    color:'#47c8ff'},
 ];
-
-const LIVE_RIR_ALGO = [
-  {dw:-10, dr:0,  msg:'Drop 10 lbs — you hit your limit.'},
-  {dw:0,   dr:0,  msg:'Keep weight — you were close to failure.'},
-  {dw:5,   dr:0,  msg:'Add 5 lbs — good effort with room left.'},
-  {dw:10,  dr:0,  msg:'Add 10 lbs — solid tank remaining.'},
-  {dw:15,  dr:1,  msg:'Add 15 lbs + 1 rep — felt easy.'},
-  {dw:20,  dr:2,  msg:'Add 20 lbs + 2 reps — way too light.'},
+const LIVE_GROUPS = [
+  {label:'Chest', muscles:['chest']},
+  {label:'Back', muscles:['back']},
+  {label:'Shoulders', muscles:['shoulders']},
+  {label:'Arms', muscles:['biceps','triceps']},
+  {label:'Legs', muscles:['legs']},
+  {label:'Core', muscles:['core']},
 ];
+// Monthly running goal. Miles are summed from logged runs, so they sync with sessions.
+const RUN_CHALLENGE = {title:'January Marathon', year:2027, month:0, goal:26.2};
 
-let liveState = {
-  exercises: [],
-  currentExIdx: 0,
-  currentSetNum: 1,
-  selectedSession: null,
-  selectedRIR: null,
-  restSec: 45,
-  restInterval: null,
-  selectedEx: null,
-};
+let liveState = null;
+let liveView = 'start';
+let liveTicker = null;
+let liveAudio = null;
+let liveRun = null;
 
-function liveShowScreen(id) {
-  ['ls-start','ls-live','ls-rir','ls-add','ls-vault','ls-setup','ls-summary','ls-saved'].forEach(s => {
-    const el = document.getElementById(s);
-    if (el) el.style.display = 'none';
-  });
-  const el = document.getElementById(id);
-  if (el) el.style.display = 'block';
-  // Show/hide End Session button
-  const endBtn = document.getElementById('live-end-btn');
-  if (endBtn) endBtn.style.display = (id === 'ls-start' || id === 'ls-saved') ? 'none' : 'block';
+// ── HELPERS ──
+function lvEl(tag, cls, text, onclick) {
+  const el = document.createElement(tag);
+  if (cls) el.className = cls;
+  if (text !== undefined && text !== null) el.textContent = text;
+  if (onclick) el.onclick = onclick;
+  if (tag === 'button') el.type = 'button';
+  return el;
+}
+function lvAdd(parent) {
+  for (let i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
+  return parent;
+}
+function liveLocalDate(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function liveClock(sec) {
+  sec = Math.max(0, Math.round(sec));
+  return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
+}
+function liveSetText(s) { return (s.weight ? s.weight : 'BW') + ' × ' + s.reps; }
+function livePersist() { DB.set('liveDraft', liveState); }
+function liveCurrent() { return liveState && liveState.exercises[liveState.cur]; }
+
+function liveIsBodyweight(name) {
+  const ex = getVault().find(e => e.name.toLowerCase() === name.toLowerCase());
+  return !!(ex && (ex.equipment||[]).includes('bodyweight'));
 }
 
+// Most recent completed sets for an exercise
+function liveLastTime(name) {
+  const key = name.toLowerCase();
+  const sessions = getState().sessions
+    .filter(s => s.status !== 'planned')
+    .sort((a,b) => new Date(b.date) - new Date(a.date));
+  for (const s of sessions) {
+    const ex = (s.exercises||[]).find(e => e.name && e.name.toLowerCase() === key && Array.isArray(e.sets) && e.sets.length);
+    if (ex) return {date:s.date, sets:ex.sets};
+  }
+  return null;
+}
+
+// Heavy compound lifts first, isolation work last
+function liveOrderScore(ex) {
+  const eq = ex.equipment || [];
+  let score = eq.includes('barbell') ? 0 : eq.includes('bodyweight') ? 1 : eq.includes('dumbbell') ? 2 : 3;
+  if (/fly|curl|raise|extension|21|shrug|skull|pullover|twist/i.test(ex.name)) score += 4;
+  return score;
+}
+
+function liveNewExercise(name, extra) {
+  const last = liveLastTime(name);
+  return Object.assign({
+    name, target:3, bw:liveIsBodyweight(name),
+    weight: last ? (parseFloat(last.sets[0].weight) || 0) : 0,
+    sets:[]
+  }, extra || {});
+}
+
+function liveNewState(name, exercises, plannedId) {
+  return {name, exercises, plannedId:plannedId||null, startedAt:Date.now(), cur:0, phase:'ready',
+          setStart:null, rest:45, restEnd:null, restRang:false, reps:null, rir:null, editIdx:null};
+}
+
+// ── ENTRY POINT (called by showPage) ──
 function liveInit() {
-  liveState = {exercises:[],currentExIdx:0,currentSetNum:1,selectedSession:null,selectedRIR:null,restSec:45,restInterval:null,selectedEx:null};
-  liveSetStartMode('planned');
-  liveShowScreen('ls-start');
+  const draft = DB.get('liveDraft', null);
+  liveState = draft && Array.isArray(draft.exercises) ? draft : null;
+  liveView = liveState ? 'board' : 'start';
+  if (liveState && liveState.phase !== 'ready') liveView = 'set';
+  liveRender();
 }
 
-// ── START SCREEN ──
-function liveSetStartMode(mode) {
-  ['planned','program'].forEach(m => {
-    const tab = document.getElementById('live-tab-'+m);
-    const icon = document.getElementById('live-icon-'+m);
-    const lbl = document.getElementById('live-lbl-'+m);
-    if (!tab) return;
-    if (m === mode) {
-      tab.style.background = 'rgba(232,255,71,0.08)';
-      tab.style.border = '1px solid rgba(232,255,71,0.3)';
-      if (icon) icon.setAttribute('stroke','var(--accent)');
-      if (lbl) lbl.style.color = 'var(--accent)';
-    } else {
-      tab.style.background = 'var(--surface)';
-      tab.style.border = '1px solid var(--border)';
-      if (icon) icon.setAttribute('stroke','var(--text3)');
-      if (lbl) lbl.style.color = 'var(--text3)';
-    }
-  });
+function liveGo(view) { liveView = view; liveRender(); window.scrollTo(0,0); }
 
-  liveState.selectedSession = null;
-  const preview = document.getElementById('live-start-preview');
-  const launchBtn = document.getElementById('live-launch-loaded');
-  if (preview) preview.style.display = 'none';
-  if (launchBtn) launchBtn.style.display = 'none';
+function liveRender() {
+  const root = document.getElementById('live-root');
+  if (!root) return;
+  root.textContent = '';
+  const endBtn = document.getElementById('live-end-btn');
+  if (endBtn) endBtn.style.display = (liveState && (liveView === 'board' || liveView === 'set')) ? 'block' : 'none';
+  if (liveState && (liveView === 'board' || liveView === 'set')) liveRestBar(root);
+  const views = {start:liveViewStart, board:liveViewBoard, picker:liveViewPicker, set:liveViewSet, summary:liveViewSummary, run:liveViewRun};
+  (views[liveView] || liveViewStart)(root);
+  liveTick();
+  if (!liveTicker) liveTicker = setInterval(liveTick, 500);
+}
 
-  const list = document.getElementById('live-start-list');
-  if (!list) return;
-
-  if (mode === 'planned') {
-    const state = getState();
-    const planned = state.sessions.filter(s => s.status === 'planned').sort((a,b) => new Date(b.date)-new Date(a.date));
-    if (!planned.length) {
-      list.innerHTML = '<div class="empty-state" style="padding:20px 0"><div class="empty-icon">📅</div><div class="empty-title">No planned workouts</div><div class="empty-text">Plan a workout in the Log tab first</div></div>';
-      return;
-    }
-    list.innerHTML = planned.map(p => {
-      const d = new Date(p.date);
-      const exCount = (p.exercises||[]).length;
-      return '<div onclick="liveSelectPlanned(\''+p.id+'\')" id="lss-'+p.id+'" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:8px;cursor:pointer;transition:all 0.15s">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">' +
-        '<div style="font-weight:500;font-size:14px;color:var(--text)">'+p.name+'</div>' +
-        '<div style="font-family:DM Mono,monospace;font-size:9px;color:#47c8ff;background:rgba(71,200,255,0.1);padding:2px 6px;border-radius:3px">PLANNED</div>' +
-        '</div>' +
-        '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">'+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' · '+exCount+' exercises</div>' +
-        '</div>';
-    }).join('');
-  } else {
-    const state = getState();
-    const programs = state.programs.filter(p => p.type === 'strength' && p.schedule);
-    if (!programs.length) {
-      list.innerHTML = '<div class="empty-state" style="padding:20px 0"><div class="empty-icon">📋</div><div class="empty-title">No programs</div><div class="empty-text">Build a program first</div></div>';
-      return;
-    }
-    list.innerHTML = programs.map(prog => {
-      const week = prog.schedule[(prog.currentWeek||1)-1];
-      const sessions = week ? week.sessions : [];
-      return '<div style="background:rgba(232,255,71,0.05);border:1px solid rgba(232,255,71,0.2);border-radius:10px;padding:12px;margin-bottom:10px">' +
-        '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--accent);margin-bottom:2px">WEEK '+(prog.currentWeek||1)+'</div>' +
-        '<div style="font-weight:500;font-size:14px;color:var(--text);margin-bottom:8px">'+prog.name+'</div>' +
-        sessions.map((s,i) => '<div onclick="liveSelectProgSession(\''+prog.id+'\','+i+')" id="lss-'+prog.id+'-'+i+'" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:11px;margin-bottom:6px;cursor:pointer">' +
-          '<div style="font-weight:500;font-size:13px;color:var(--text);margin-bottom:3px">'+s.label+'</div>' +
-          '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">'+s.exercises.length+' exercises</div>' +
-          '</div>').join('') +
-        '</div>';
-    }).join('');
+// ── TIMERS (timestamp-based, so a locked phone does not make them drift) ──
+function liveTick() {
+  if (!liveState) return;
+  const up = document.getElementById('lv-set-clock');
+  if (up && liveState.setStart) up.textContent = liveClock((Date.now() - liveState.setStart)/1000);
+  const bar = document.getElementById('lv-rest');
+  if (!liveState.restEnd) { if (bar) bar.style.display = 'none'; return; }
+  const left = Math.ceil((liveState.restEnd - Date.now())/1000);
+  if (left <= 0 && !liveState.restRang) {
+    liveState.restRang = true; livePersist();
+    if (left > -5) liveBeep();
   }
-}
-
-function liveSelectPlanned(id) {
-  const state = getState();
-  const session = state.sessions.find(s => s.id === id);
-  if (!session) return;
-  document.querySelectorAll('[id^="lss-"]').forEach(el => { el.style.border = '1px solid var(--border)'; el.style.background = 'var(--surface)'; });
-  const el = document.getElementById('lss-'+id);
-  if (el) { el.style.border = '1px solid rgba(232,255,71,0.4)'; el.style.background = 'rgba(232,255,71,0.06)'; }
-  const exercises = (session.exercises || []).map(ex => ({
-    name: ex.name,
-    targetSets: ex.sets ? ex.sets.length || 3 : 3,
-    reps: ex.sets ? (ex.sets[0]?.reps || '—') : '—',
-    rest: 30,
-    sets: []
-  }));
-  liveState.selectedSession = { name: session.name, exercises };
-  liveShowPreview(liveState.selectedSession);
-}
-
-function liveSelectProgSession(progId, sessionIdx) {
-  const state = getState();
-  const prog = state.programs.find(p => p.id === progId);
-  if (!prog) return;
-  const weekIdx = (prog.currentWeek||1) - 1;
-  const session = prog.schedule[weekIdx]?.sessions[sessionIdx];
-  if (!session) return;
-  document.querySelectorAll('[id^="lss-"]').forEach(el => { el.style.border = '1px solid var(--border)'; el.style.background = 'var(--surface)'; });
-  const el = document.getElementById('lss-'+progId+'-'+sessionIdx);
-  if (el) { el.style.border = '1px solid rgba(232,255,71,0.4)'; el.style.background = 'rgba(232,255,71,0.06)'; }
-  const exercises = (session.exercises || []).map(ex => ({
-    name: ex.name,
-    targetSets: ex.sets || 3,
-    reps: ex.reps || '—',
-    rest: 30,
-    sets: []
-  }));
-  liveState.selectedSession = { name: session.label, exercises };
-  liveShowPreview(liveState.selectedSession);
-}
-
-function liveShowPreview(session) {
-  const el = document.getElementById('live-start-preview');
-  if (!el) return;
-  el.style.display = 'block';
-  el.innerHTML = '<div style="font-family:DM Mono,monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:8px">PREVIEW</div>' +
-    '<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px">' +
-    session.exercises.map((ex,i) =>
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--surface2)">' +
-      '<div style="display:flex;align-items:center;gap:8px">' +
-      '<div style="width:18px;height:18px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-family:DM Mono,monospace;font-size:9px;color:var(--text3)">'+(i+1)+'</div>' +
-      '<div style="font-size:13px;color:var(--text)">'+ex.name+'</div>' +
-      '</div>' +
-      '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">'+ex.targetSets+'×'+ex.reps+'</div>' +
-      '</div>'
-    ).join('') +
-    '</div>';
-  const btn = document.getElementById('live-launch-loaded');
-  if (btn) { btn.style.display = 'flex'; }
-}
-
-function liveLaunchLoaded() {
-  if (!liveState.selectedSession) return;
-  liveState.exercises = liveState.selectedSession.exercises.map(ex => Object.assign({sets:[]}, ex));
-  liveState.currentExIdx = 0;
-  liveState.currentSetNum = 1;
-  liveLoadExercise();
-  liveShowScreen('ls-live');
-}
-
-function liveLaunchBlank() {
-  liveState.exercises = [];
-  liveState.currentExIdx = 0;
-  liveState.currentSetNum = 1;
-  document.getElementById('ls-add-title').textContent = 'ADD YOUR FIRST EXERCISE';
-  document.getElementById('ls-add-hint').textContent = 'Tap below to begin';
-  liveShowScreen('ls-add');
-}
-
-// ── VAULT PICKER ──
-function liveShowVaultPicker() {
-  liveFilterVault('');
-  const search = document.getElementById('ls-vault-search');
-  if (search) search.value = '';
-  liveShowScreen('ls-vault');
-}
-
-function liveBackFromVault() {
-  if (liveState.exercises.length > 0) liveShowScreen('ls-add');
-  else liveShowScreen('ls-start');
-}
-
-function liveFilterVault(q) {
-  const vault = getVault();
-  const results = vault.filter(e => e.name.toLowerCase().includes(q.toLowerCase()));
-  const el = document.getElementById('ls-vault-results');
-  if (!el) return;
-  if (!results.length) {
-    el.innerHTML = '<div class="empty-state" style="padding:20px 0"><div class="empty-title">No matches</div></div>';
-    return;
-  }
-  el.innerHTML = results.map(ex => {
-    const muscles = (ex.muscles||[]).map(m => {
-      const colors = {chest:'#ff6b35',back:'#47c8ff',shoulders:'#ba68c8',biceps:'#ffb74d',triceps:'#ffd54f',legs:'#81c784',core:'#e8ff47',cardio:'#47c8ff','full body':'#fff'};
-      return '<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:'+(colors[m]||'#888')+';margin-right:2px"></span>';
-    }).join('');
-        const safeName = ex.name.replace(/'/g, "'");
-    return '<div onclick="livePickExercise(\'' + safeName + '\')" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:6px;cursor:pointer;display:flex;align-items:center;justify-content:space-between">' +
-      '<div>' +
-      '<div style="font-size:14px;color:var(--text);margin-bottom:3px">'+ex.name+'</div>' +
-      '<div>'+muscles+'</div>' +
-      '</div>' +
-      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>' +
-      '</div>';
-  }).join('');
-}
-
-function livePickExercise(name) {
-  liveState.selectedEx = name;
-  const nameEl = document.getElementById('ls-setup-name');
-  if (nameEl) nameEl.textContent = name;
-  ['ls-setup-w','ls-setup-r'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-  liveShowScreen('ls-setup');
-}
-
-// ── SETUP ──
-function liveLockIn() {
-  const w = parseInt(document.getElementById('ls-setup-w').value)||0;
-  const r = parseInt(document.getElementById('ls-setup-r').value)||0;
-  const ts = parseInt(document.getElementById('ls-setup-sets').value)||3;
-  const rest = parseInt(document.getElementById('ls-setup-rest').value)||45;
-  if (!w || !r) { alert('Enter weight and reps to begin'); return; }
-  liveState.exercises.push({name:liveState.selectedEx, targetSets:ts, rest:rest, reps:r+'', sets:[]});
-  liveState.currentExIdx = liveState.exercises.length - 1;
-  liveState.currentSetNum = 1;
-  liveState.restSec = rest;
-  liveLoadExercise();
-  document.getElementById('ls-w').value = w;
-  document.getElementById('ls-r').value = r;
-  liveShowScreen('ls-live');
-}
-
-// ── LIVE SET ──
-function liveLoadExercise() {
-  const ex = liveState.exercises[liveState.currentExIdx];
-  if (!ex) return;
-  const nameEl = document.getElementById('ls-ex-name');
-  const badgeEl = document.getElementById('ls-set-badge');
-  const targetEl = document.getElementById('ls-target');
-  if (nameEl) nameEl.textContent = ex.name;
-  if (badgeEl) badgeEl.textContent = 'SET '+liveState.currentSetNum+' OF '+ex.targetSets;
-  if (targetEl) targetEl.textContent = 'Target: '+ex.targetSets+' sets'+(ex.reps ? ' × '+ex.reps+' reps' : '');
-  liveState.restSec = ex.rest || 30;
-  liveRenderHistory();
-  liveRenderUpcoming();
-}
-
-function liveRenderHistory() {
-  const ex = liveState.exercises[liveState.currentExIdx];
-  const el = document.getElementById('ls-history');
-  if (!el) return;
-  if (!ex || !ex.sets.length) {
-    el.innerHTML = '<div style="color:var(--text3);font-family:DM Mono,monospace;font-size:11px;text-align:center;padding:4px 0">No sets yet</div>';
-    return;
-  }
-  el.innerHTML = ex.sets.map(s =>
-    '<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--surface2)">' +
-    '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">SET '+s.set+'</div>' +
-    '<div style="font-family:Bebas Neue,sans-serif;font-size:15px;color:var(--text);letter-spacing:0.05em">'+s.weight+' lbs × '+s.reps+'</div>' +
-    '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--accent);background:rgba(232,255,71,0.08);padding:2px 6px;border-radius:3px">'+(s.rir||'—')+'</div>' +
-    '</div>'
-  ).join('');
-}
-
-function liveRenderUpcoming() {
-  const remaining = liveState.exercises.slice(liveState.currentExIdx + 1);
-  const el = document.getElementById('ls-upcoming');
-  if (!el) return;
-  if (!remaining.length) { el.innerHTML = '<div style="color:var(--text3);font-family:DM Mono,monospace;font-size:11px">No more exercises</div>'; return; }
-  el.innerHTML = remaining.map((ex,i) =>
-    '<div style="display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--surface2);opacity:'+Math.max(0.3,1-i*0.25)+'">' +
-    '<div style="font-size:13px;color:var(--text2)">'+ex.name+'</div>' +
-    '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">'+ex.targetSets+' sets</div>' +
-    '</div>'
-  ).join('');
-}
-
-function liveCompleteSet() {
-  const w = parseInt(document.getElementById('ls-w').value)||0;
-  const r = parseInt(document.getElementById('ls-r').value)||0;
-  if (!w || !r) { alert('Enter weight and reps'); return; }
-  const ex = liveState.exercises[liveState.currentExIdx];
-  ex.sets.push({set:liveState.currentSetNum, weight:w, reps:r, rir:null});
-  liveBuildRIRGrid();
-  liveState.selectedRIR = null;
-  const genBtn = document.getElementById('ls-gen-btn');
-  if (genBtn) { genBtn.disabled=true; genBtn.style.background='var(--surface)'; genBtn.style.borderColor='var(--border)'; genBtn.style.color='var(--text3)'; }
-  liveShowScreen('ls-rir');
-}
-
-function liveStartRest() {
-  let rem = liveState.restSec;
-  const bar = document.getElementById('ls-rest-bar');
   if (!bar) return;
-  bar.style.display = 'flex';
-  const countEl = document.getElementById('ls-rest-count');
-  const fillEl = document.getElementById('ls-rest-fill');
-  if (countEl) countEl.textContent = rem;
-  if (fillEl) fillEl.style.width = '100%';
-  if (liveState.restInterval) clearInterval(liveState.restInterval);
-  liveState.restInterval = setInterval(() => {
-    rem--;
-    if (countEl) countEl.textContent = rem;
-    if (fillEl) fillEl.style.width = Math.round((rem / liveState.restSec) * 100) + '%';
-    if (rem <= 0) { clearInterval(liveState.restInterval); bar.style.display = 'none'; }
-  }, 1000);
+  bar.style.display = 'block';
+  bar.classList.toggle('done', left <= 0);
+  document.getElementById('lv-rest-label').textContent = left > 0 ? 'Rest' : 'Rest over';
+  document.getElementById('lv-rest-count').textContent = left > 0 ? liveClock(left) : 'Go';
+  document.getElementById('lv-rest-fill').style.width = Math.max(0, Math.min(100, left / (liveState.restTotal||45) * 100)) + '%';
+}
+function liveUnlockAudio() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC && !liveAudio) liveAudio = new AC();
+    if (liveAudio && liveAudio.state === 'suspended') liveAudio.resume().catch(() => {});
+  } catch(e) {}
+}
+function liveBeep() {
+  try {
+    if (!liveAudio) return;
+    [0, 0.25].forEach(t => {
+      const o = liveAudio.createOscillator(), g = liveAudio.createGain();
+      o.frequency.value = 880; g.gain.value = 0.15;
+      o.connect(g); g.connect(liveAudio.destination);
+      o.start(liveAudio.currentTime + t); o.stop(liveAudio.currentTime + t + 0.15);
+    });
+  } catch(e) {}
+}
+function liveStartRest() {
+  liveState.restTotal = liveState.rest;
+  liveState.restEnd = Date.now() + liveState.rest*1000;
+  liveState.restRang = false;
+}
+function liveAdjustRest(sec) {
+  if (!liveState.restEnd) return;
+  liveState.restEnd = Math.max(Date.now(), liveState.restEnd) + sec*1000;
+  liveState.restTotal = Math.max(liveState.restTotal, Math.ceil((liveState.restEnd - Date.now())/1000));
+  liveState.restRang = false;
+  livePersist(); liveTick();
+}
+function liveSkipRest() { liveState.restEnd = null; livePersist(); liveTick(); }
+
+function liveRestBar(root) {
+  const bar = lvEl('div','lv-rest'); bar.id = 'lv-rest'; bar.style.display = 'none';
+  const label = lvEl('span','lv-rest-label','Rest'); label.id = 'lv-rest-label';
+  const count = lvEl('span','lv-rest-count'); count.id = 'lv-rest-count';
+  const track = lvEl('div','lv-track'); const fill = lvEl('div','lv-fill'); fill.id = 'lv-rest-fill';
+  lvAdd(track, fill);
+  lvAdd(bar, lvAdd(lvEl('div','lv-row'), lvAdd(lvEl('div'), label, count),
+    lvAdd(lvEl('div','lv-btns'), lvEl('button','lv-small','+15s',() => liveAdjustRest(15)), lvEl('button','lv-small','Skip',liveSkipRest))), track);
+  root.appendChild(bar);
 }
 
-function liveEditRest() {
-  const v = prompt('Set rest time (seconds):', liveState.restSec);
-  if (v && !isNaN(v)) {
-    liveState.restSec = parseInt(v);
-    liveState.exercises[liveState.currentExIdx].rest = liveState.restSec;
+// ── START ──
+function liveViewStart(root) {
+  liveRunCard(root);
+  const sec = lvEl('div','lv-sec');
+  lvAdd(sec, lvEl('div','lv-h','What are you training?'),
+    lvEl('div','lv-sub','Pick a muscle group. You choose the order as you go.'));
+  const grid = lvEl('div','lv-grid3');
+  LIVE_GROUPS.forEach(g => grid.appendChild(lvEl('button','lv-tile',g.label,() => liveStartGroup(g))));
+  lvAdd(sec, grid, lvEl('button','lv-btn2','Start blank workout',() => {
+    liveState = liveNewState('Workout', []); livePersist(); liveGo('picker');
+  }));
+  root.appendChild(sec);
+
+  const planned = getState().sessions.filter(s => s.status === 'planned').sort((a,b) => new Date(b.date) - new Date(a.date));
+  if (planned.length) {
+    const ps = lvEl('div','lv-sec');
+    lvAdd(ps, lvEl('div','lv-h','Planned workouts'));
+    planned.forEach(p => {
+      const d = new Date(p.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+      const n = (p.exercises||[]).length;
+      ps.appendChild(liveRow(p.name, d + ' · ' + n + (n === 1 ? ' exercise' : ' exercises'), 'Start', () => liveStartPlanned(p.id)));
+    });
+    root.appendChild(ps);
   }
 }
 
-// ── RIR ──
-function liveBuildRIRGrid() {
-  const grid = document.getElementById('ls-rir-grid');
-  if (!grid) return;
-  grid.innerHTML = LIVE_RIR_OPTS.map((o,i) =>
-    '<button onclick="liveSelectRIR('+i+')" id="ls-rir-'+i+'" style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:9px 6px;cursor:pointer;text-align:center;transition:all 0.15s">' +
-    '<div style="font-family:DM Mono,monospace;font-size:12px;color:'+o.color+';font-weight:500">'+o.label+'</div>' +
-    '<div style="font-family:DM Mono,monospace;font-size:9px;color:var(--text3);margin-top:2px">'+o.sub+'</div>' +
-    '</button>'
-  ).join('');
+function liveRow(title, sub, right, onclick, cls) {
+  const row = lvEl('button','lv-item' + (cls ? ' ' + cls : ''), null, onclick);
+  return lvAdd(row, lvAdd(lvEl('div','lv-item-main'), lvEl('div','lv-item-title',title), sub ? lvEl('div','lv-item-sub',sub) : null),
+    right ? lvEl('div','lv-tag',right) : null);
 }
 
-function liveSelectRIR(idx) {
-  // Start rest timer only on first RIR selection for this set
-  if (liveState.selectedRIR === null) liveStartRest();
-  liveState.selectedRIR = idx;
-  document.querySelectorAll('#ls-rir-grid button[id^="ls-rir-"]').forEach((b,i) => {
-    b.style.background = i===idx ? 'rgba(232,255,71,0.1)' : 'var(--surface)';
-    b.style.border = i===idx ? '1px solid rgba(232,255,71,0.4)' : '1px solid var(--border)';
+function liveStartGroup(g) {
+  const list = getVault()
+    .filter(e => (e.muscles||[]).some(m => g.muscles.includes(m)) && !isCardioType(getExerciseType(e.name)))
+    .sort((a,b) => liveOrderScore(a) - liveOrderScore(b));
+  liveState = liveNewState(g.label + ' Workout', list.map(e => liveNewExercise(e.name)));
+  livePersist(); liveGo('board');
+}
+
+function liveStartPlanned(id) {
+  const p = getState().sessions.find(s => s.id === id);
+  if (!p) return;
+  const skipped = [];
+  const exercises = [];
+  (p.exercises||[]).forEach(ex => {
+    const type = getExerciseType(ex.name);
+    if (isCardioType(type) && type.type !== 'treadmill') { skipped.push(ex.name); return; }
+    if (isCardioType(type)) { exercises.push({name:ex.name, isRun:true, target:1, weight:0, sets:[]}); return; }
+    const first = (ex.sets||[])[0] || {};
+    const extra = {target:(ex.sets||[]).length || 3, planReps:first.reps || null};
+    if (parseFloat(first.weight)) extra.weight = parseFloat(first.weight);
+    exercises.push(liveNewExercise(ex.name, extra));
   });
-  // Record RIR on the last set
-  const ex = liveState.exercises[liveState.currentExIdx];
-  const lastSet = ex.sets[ex.sets.length-1];
-  if (lastSet) lastSet.rir = LIVE_RIR_OPTS[idx].label;
-  // Enable Next Set button
-  const btn = document.getElementById('ls-gen-btn');
-  if (btn) { btn.disabled=false; btn.style.background='rgba(232,255,71,0.1)'; btn.style.borderColor='rgba(232,255,71,0.4)'; btn.style.color='var(--accent)'; }
+  liveState = liveNewState(p.name, exercises, p.id);
+  livePersist(); liveGo('board');
+  if (skipped.length) showToast('Add ' + skipped.join(', ') + ' in Log');
 }
 
-function liveGenerateNext() {
-  if (liveState.selectedRIR === null) return;
-  const ex = liveState.exercises[liveState.currentExIdx];
-  const lastSet = ex.sets[ex.sets.length-1];
-  const algo = LIVE_RIR_ALGO[liveState.selectedRIR];
-  const nw = Math.max(0, lastSet.weight + algo.dw);
-  const nr = lastSet.reps + algo.dr;
-  liveState.currentSetNum++;
+// ── BOARD: every exercise, any order ──
+function liveViewBoard(root) {
+  const sec = lvEl('div','lv-sec');
+  const doneSets = liveState.exercises.reduce((n,e) => n + e.sets.length, 0);
+  lvAdd(sec, lvEl('div','lv-h',liveState.name),
+    lvEl('div','lv-sub', doneSets ? doneSets + (doneSets === 1 ? ' set done. ' : ' sets done. ') + 'Pick what’s next, in any order.' : 'Tap any exercise to start. Skip what you don’t want.'));
+  const nextIdx = liveState.exercises.findIndex(e => !e.sets.length && !e.runDone);
+  liveState.exercises.forEach((ex, i) => {
+    if (ex.isRun) {
+      sec.appendChild(liveRow(ex.name, 'Log distance and time', ex.runDone ? 'Done' : 'Run', () => liveOpenRun(i), ex.runDone ? 'done' : ''));
+      return;
+    }
+    const last = liveLastTime(ex.name);
+    const sub = ex.sets.length ? ex.sets.map(liveSetText).join(',  ')
+      : last ? 'Last: ' + liveSetText(last.sets[0]) + ' on ' + fmtDate(last.date) : 'No history yet';
+    const full = ex.sets.length >= ex.target;
+    const right = ex.sets.length ? ex.sets.length + '/' + ex.target : i === nextIdx ? 'Suggested' : '';
+    sec.appendChild(liveRow(ex.name, sub, right, () => liveOpenExercise(i), full ? 'done' : ''));
+  });
+  lvAdd(sec, lvEl('button','lv-btn2','+ Add an exercise',() => liveGo('picker')),
+    doneSets ? lvEl('button','lv-btn','Finish workout',liveGoToSummary) : null,
+    lvEl('button','lv-link','Discard workout',liveDiscardSession));
+  root.appendChild(sec);
+}
 
-  const wEl = document.getElementById('ls-w');
-  const rEl = document.getElementById('ls-r');
-  if (wEl) wEl.value = nw;
-  if (rEl) rEl.value = nr;
-  const badgeEl = document.getElementById('ls-set-badge');
-  if (badgeEl) badgeEl.textContent = 'SET '+liveState.currentSetNum+' OF '+ex.targetSets;
-  liveRenderHistory();
-  liveShowScreen('ls-live');
+function liveOpenExercise(i) {
+  liveState.cur = i; liveState.phase = 'ready'; liveState.setStart = null; liveState.editIdx = null;
+  livePersist(); liveGo('set');
+}
 
-  // Check if target sets reached
-  if (liveState.currentSetNum > ex.targetSets) {
-    liveShowExerciseComplete();
+// ── PICKER ──
+function liveViewPicker(root) {
+  const sec = lvEl('div','lv-sec');
+  const search = lvEl('input','input'); search.type = 'text'; search.placeholder = 'Search exercises'; search.id = 'lv-search';
+  const list = lvEl('div'); list.style.marginTop = '12px';
+  const draw = () => {
+    list.textContent = '';
+    const q = search.value.trim().toLowerCase();
+    const used = liveState.exercises.map(e => e.name.toLowerCase());
+    const items = getVault().filter(e => e.name.toLowerCase().includes(q) && !used.includes(e.name.toLowerCase()) && !isCardioType(getExerciseType(e.name)));
+    items.forEach(e => list.appendChild(liveRow(e.name, (e.muscles||[]).join(', '), 'Add', () => {
+      liveState.exercises.push(liveNewExercise(e.name));
+      liveOpenExercise(liveState.exercises.length - 1);
+    })));
+    if (!items.length) list.appendChild(lvEl('div','lv-sub','No matching exercises.'));
+  };
+  search.oninput = draw;
+  lvAdd(sec, lvEl('button','lv-back','← Back',() => {
+    if (!liveState.exercises.length) { liveState = null; livePersist(); liveGo('start'); } else liveGo('board');
+  }), lvEl('div','lv-h','Add an exercise'), search, list);
+  draw(); root.appendChild(sec);
+}
+
+// ── SET SCREEN: ready → lifting → reps ──
+function liveStepper(label, value, onminus, onplus) {
+  return lvAdd(lvEl('div','lv-step'), lvEl('div','lv-label',label),
+    lvAdd(lvEl('div','lv-row'), lvEl('button','lv-pm','−',onminus), lvEl('div','lv-step-val',value), lvEl('button','lv-pm','+',onplus)));
+}
+
+function liveViewSet(root) {
+  const ex = liveCurrent();
+  if (!ex) { liveGo('board'); return; }
+  const S = liveState;
+  const sec = lvEl('div','lv-sec');
+  if (S.phase !== 'lifting') sec.appendChild(lvEl('button','lv-back','← All exercises',() => {
+    if (S.phase === 'reps' && S.editIdx === null) { showToast('Enter your reps first'); return; }
+    S.phase = 'ready'; S.editIdx = null; livePersist(); liveGo('board');
+  }));
+  const head = lvAdd(lvEl('div','lv-row'), lvEl('div','lv-h',ex.name), lvEl('button','lv-small','History',() => openExerciseHistory(ex.name)));
+  const setNo = S.editIdx !== null ? S.editIdx + 1 : ex.sets.length + 1;
+  lvAdd(sec, head, lvEl('div','lv-setno', S.editIdx !== null ? 'Editing set ' + setNo : setNo > ex.target ? 'Extra set ' + (setNo - ex.target) : 'Set ' + setNo + ' of ' + ex.target));
+  ({ready:livePhaseReady, lifting:livePhaseLifting, reps:livePhaseReps})[S.phase](sec, ex);
+  root.appendChild(sec);
+}
+
+function livePhaseReady(sec, ex) {
+  const S = liveState;
+  const full = ex.sets.length >= ex.target;
+  if (full) {
+    const box = lvEl('div','lv-done');
+    const vol = ex.sets.reduce((v,s) => v + s.weight*s.reps, 0);
+    lvAdd(box, lvEl('div','lv-item-title','Target sets done'), lvEl('div','lv-item-sub', vol ? Math.round(vol).toLocaleString() + ' lbs total' : ex.sets.reduce((n,s) => n + s.reps, 0) + ' reps total'),
+      lvEl('button','lv-btn','Pick next exercise',() => liveGo('board')));
+    sec.appendChild(box);
+  }
+  const box = lvEl('div','lv-weight');
+  const input = lvEl('input','lv-weight-input');
+  input.type = 'number'; input.inputMode = 'decimal'; input.id = 'lv-weight'; input.min = '0';
+  input.placeholder = ex.bw ? 'BW' : '0'; input.value = ex.weight || '';
+  input.setAttribute('aria-label','Weight in pounds');
+  input.oninput = () => { ex.weight = Math.max(0, parseFloat(input.value) || 0); livePersist(); };
+  input.onfocus = () => input.select();
+  const bump = d => () => { ex.weight = Math.max(0, Math.round((ex.weight + d)*10)/10); input.value = ex.weight || ''; livePersist(); };
+  lvAdd(box, lvEl('div','lv-label', ex.bw ? 'Added weight (lbs)' : 'Weight (lbs)'), input,
+    lvAdd(lvEl('div','lv-grid4'), lvEl('button','lv-pm','−5',bump(-5)), lvEl('button','lv-pm','−2.5',bump(-2.5)), lvEl('button','lv-pm','+2.5',bump(2.5)), lvEl('button','lv-pm','+5',bump(5))));
+  sec.appendChild(box);
+  const last = liveLastTime(ex.name);
+  if (last) sec.appendChild(lvEl('div','lv-sub','Last time (' + fmtDate(last.date) + '): ' + last.sets.map(liveSetText).join(',  ')));
+  if (ex.planReps) sec.appendChild(lvEl('div','lv-sub','Planned reps: ' + ex.planReps));
+  sec.appendChild(lvEl('button', full ? 'lv-btn2' : 'lv-btn', full ? 'Start an extra set' : 'Start set', () => {
+    if (!ex.weight && !ex.bw) { showToast('Choose a weight first'); return; }
+    liveUnlockAudio();
+    S.phase = 'lifting'; S.setStart = Date.now(); S.restEnd = null; livePersist(); liveGo('set');
+  }));
+  sec.appendChild(lvAdd(lvEl('div','lv-grid2'),
+    liveStepper('Target sets', ex.target, () => { ex.target = Math.max(1, ex.target-1); livePersist(); liveRender(); }, () => { ex.target++; livePersist(); liveRender(); }),
+    liveStepper('Rest', liveClock(S.rest), () => { S.rest = Math.max(15, S.rest-15); livePersist(); liveRender(); }, () => { S.rest += 15; livePersist(); liveRender(); })));
+  if (ex.sets.length) {
+    sec.appendChild(lvEl('div','lv-label','Sets done (tap to edit)'));
+    ex.sets.forEach((s,i) => sec.appendChild(liveRow('Set ' + (i+1) + ':  ' + liveSetText(s), s.rir || '', 'Edit', () => {
+      S.phase = 'reps'; S.editIdx = i; S.reps = s.reps; S.rir = s.rir; livePersist(); liveGo('set');
+    })));
   }
 }
 
-function liveShowExerciseComplete() {
-  // Stop rest timer
-  if (liveState.restInterval) clearInterval(liveState.restInterval);
-  const restBar = document.getElementById('ls-rest-bar');
-  if (restBar) restBar.style.display = 'none';
-
-  const nextIdx = liveState.currentExIdx + 1;
-  const nextEx = liveState.exercises[nextIdx];
-
-  // Show the complete banner + next exercise button on the live screen
-  const container = document.getElementById('ls-live');
-  if (!container) return;
-
-  // Build overlay inside live screen
-  let existing = document.getElementById('ls-ex-complete-banner');
-  if (existing) existing.remove();
-
-  const banner = document.createElement('div');
-  banner.id = 'ls-ex-complete-banner';
-  banner.style.cssText = 'position:absolute;inset:0;background:rgba(0,0,0,0.93);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;text-align:center;z-index:10';
-
-  const currentEx = liveState.exercises[liveState.currentExIdx];
-  const vol = currentEx.sets.reduce((sum,s) => sum+s.weight*s.reps, 0);
-
-  banner.innerHTML =
-    '<div style="width:52px;height:52px;border-radius:50%;background:rgba(232,255,71,0.12);border:1px solid rgba(232,255,71,0.3);display:flex;align-items:center;justify-content:center;margin-bottom:14px">' +
-    '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>' +
-    '</div>' +
-    '<div style="font-family:Bebas Neue,sans-serif;font-size:22px;letter-spacing:0.08em;color:var(--text);margin-bottom:4px">' + currentEx.name + '</div>' +
-    '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--text3);margin-bottom:20px">' +
-    currentEx.sets.length + ' sets complete  ·  ' + vol.toLocaleString() + ' lbs volume' +
-    '</div>' +
-    (nextEx ?
-      '<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;width:100%;margin-bottom:16px">' +
-      '<div style="font-family:DM Mono,monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:6px">UP NEXT</div>' +
-      '<div style="font-family:Bebas Neue,sans-serif;font-size:18px;color:var(--accent);letter-spacing:0.06em;margin-bottom:4px">' + nextEx.name + '</div>' +
-      '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--text3)">' + nextEx.targetSets + ' sets' + (nextEx.reps ? ' × ' + nextEx.reps + ' reps' : '') + '</div>' +
-      '</div>' +
-      '<button onclick="liveMoveToNextExercise()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:14px;font-family:DM Mono,monospace;font-size:13px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000;margin-bottom:8px">Move to Next Exercise →</button>'
-      :
-      '<div style="font-family:DM Mono,monospace;font-size:12px;color:var(--text3);margin-bottom:16px">All exercises complete!</div>' +
-      '<button onclick="liveGoToSummary()" style="width:100%;background:var(--accent);border:none;border-radius:10px;padding:14px;font-family:DM Mono,monospace;font-size:13px;font-weight:500;letter-spacing:0.08em;cursor:pointer;color:#000;margin-bottom:8px">Finish Session →</button>'
-    ) +
-    '<button onclick="liveSkipToAdd()" style="width:100%;background:none;border:1px solid var(--border);border-radius:10px;padding:11px;font-family:DM Mono,monospace;font-size:11px;letter-spacing:0.06em;cursor:pointer;color:var(--text3)">Add Different Exercise</button>';
-
-  container.style.position = 'relative';
-  container.appendChild(banner);
-  liveShowScreen('ls-live');
+function livePhaseLifting(sec, ex) {
+  const S = liveState;
+  const clock = lvEl('div','lv-clock','0:00'); clock.id = 'lv-set-clock';
+  lvAdd(sec, lvEl('div','lv-big', ex.weight ? ex.weight + ' lbs' : 'Bodyweight'), clock,
+    lvEl('button','lv-btn lv-tall','Finish set',() => {
+      liveUnlockAudio();
+      S.phase = 'reps'; S.reps = null; S.rir = null; S.editIdx = null; S.setStart = null;
+      liveStartRest(); livePersist(); liveGo('set');
+    }),
+    lvEl('button','lv-link','Cancel this set',() => { S.phase = 'ready'; S.setStart = null; livePersist(); liveGo('set'); }));
 }
 
-function liveMoveToNextExercise() {
-  // Remove banner
-  const banner = document.getElementById('ls-ex-complete-banner');
-  if (banner) banner.remove();
-
-  // Advance to next exercise
-  liveState.currentExIdx++;
-  liveState.currentSetNum = 1;
-
-  const ex = liveState.exercises[liveState.currentExIdx];
-  if (!ex) { liveGoToSummary(); return; }
-
-  // Clear inputs
-  const wEl = document.getElementById('ls-w');
-  const rEl = document.getElementById('ls-r');
-  if (wEl) wEl.value = '';
-  if (rEl) rEl.value = '';
-
-  liveLoadExercise();
-  liveShowScreen('ls-live');
-  liveRenderCompletedLog();
-}
-
-function liveSkipToAdd() {
-  const banner = document.getElementById('ls-ex-complete-banner');
-  if (banner) banner.remove();
-  liveState.currentSetNum = 1;
-  document.getElementById('ls-add-title').textContent = 'EXERCISE COMPLETE';
-  document.getElementById('ls-add-hint').textContent = 'Add your next exercise or finish the session';
-  liveRenderCompletedLog();
-  liveShowScreen('ls-add');
-}
-
-function liveRenderCompletedLog() {
-  const el = document.getElementById('ls-completed-log');
-  if (!el) return;
-  const completed = liveState.exercises.filter(ex => ex.sets.length > 0);
-  if (!completed.length) { el.style.display = 'none'; return; }
-  el.style.display = 'block';
-  el.innerHTML = '<div style="font-family:DM Mono,monospace;font-size:9px;color:var(--text3);letter-spacing:0.1em;margin-bottom:8px">COMPLETED</div>' +
-    completed.map(ex => {
-      const vol = ex.sets.reduce((sum,s) => sum + s.weight * s.reps, 0);
-      const bestWeight = Math.max(...ex.sets.map(s => s.weight));
-      const setsSummary = ex.sets.map(s => s.weight + 'x' + s.reps).join('  ');
-      return '<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px">' +
-        '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">' +
-        '<div style="font-weight:500;font-size:13px;color:var(--text)">' + ex.name + '</div>' +
-        '<div style="font-family:DM Mono,monospace;font-size:9px;color:var(--success);background:rgba(71,255,138,0.1);padding:2px 7px;border-radius:4px">' + ex.sets.length + ' sets</div>' +
-        '</div>' +
-        '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--text2);margin-bottom:4px">' + setsSummary + '</div>' +
-        '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">Best: ' + bestWeight + ' lbs  ·  Vol: ' + vol.toLocaleString() + ' lbs</div>' +
-        '</div>';
-    }).join('');
-}
-
-function liveNextExercise() {
-  // Called from RIR screen "Next Exercise" button — show exercise complete banner
-  liveShowScreen('ls-live');
-  liveShowExerciseComplete();
+function livePhaseReps(sec, ex) {
+  const S = liveState;
+  const editing = S.editIdx !== null;
+  sec.appendChild(lvEl('div','lv-big','How many reps?'));
+  const grid = lvEl('div','lv-grid5');
+  const input = lvEl('input','input'); input.type = 'number'; input.inputMode = 'numeric'; input.id = 'lv-reps'; input.min = '1';
+  input.placeholder = 'More than 15? Type it here';
+  if (S.reps > 15) input.value = S.reps;
+  const mark = () => { [...grid.children].forEach((b,i) => b.classList.toggle('on', S.reps === i+1)); };
+  for (let n = 1; n <= 15; n++) grid.appendChild(lvEl('button','lv-num',n,() => { S.reps = n; input.value = ''; mark(); livePersist(); }));
+  input.oninput = () => { S.reps = parseInt(input.value) || null; mark(); livePersist(); };
+  mark();
+  const rg = lvEl('div','lv-grid3');
+  const markR = () => { [...rg.children].forEach((b,i) => b.classList.toggle('on', S.rir === LIVE_RIR_OPTS[i].label)); };
+  LIVE_RIR_OPTS.forEach(o => {
+    const b = lvEl('button','lv-rir',null,() => { S.rir = S.rir === o.label ? null : o.label; markR(); livePersist(); });
+    const l = lvEl('div','lv-rir-l',o.label); l.style.color = o.color;
+    rg.appendChild(lvAdd(b, l, lvEl('div','lv-rir-s',o.sub)));
+  });
+  markR();
+  let wInput = null;
+  if (editing) {
+    wInput = lvEl('input','input'); wInput.type = 'number'; wInput.inputMode = 'decimal'; wInput.id = 'lv-edit-weight'; wInput.value = ex.sets[S.editIdx].weight || '';
+    lvAdd(sec, lvEl('div','lv-label','Weight (lbs)'), wInput);
+  }
+  lvAdd(sec, grid, input, lvEl('div','lv-label','Reps left in the tank (optional)'), rg,
+    lvEl('button','lv-btn', editing ? 'Save changes' : 'Save set',() => {
+      if (!S.reps || S.reps < 1) { showToast('Tap your rep count'); return; }
+      if (editing) {
+        const w = Math.max(0, parseFloat(wInput.value) || 0);
+        if (!w && !ex.bw) { showToast('Enter a weight'); return; }
+        Object.assign(ex.sets[S.editIdx], {weight:w, reps:S.reps, rir:S.rir});
+      } else ex.sets.push({weight:ex.weight, reps:S.reps, rir:S.rir});
+      S.phase = 'ready'; S.editIdx = null; S.reps = null; S.rir = null; livePersist(); liveGo('set');
+    }),
+    editing ? lvEl('button','lv-link','Delete this set',() => {
+      ex.sets.splice(S.editIdx, 1); S.phase = 'ready'; S.editIdx = null; livePersist(); liveGo('set');
+    }) : null);
 }
 
 // ── SUMMARY ──
 function liveGoToSummary() {
-  if (!liveState.exercises.length) { alert('No exercises logged yet.'); return; }
-  const dateEl = document.getElementById('ls-summary-date');
-  if (dateEl) dateEl.value = new Date().toISOString().slice(0,10);
-  const nameEl = document.getElementById('ls-summary-name');
-  if (nameEl) nameEl.value = liveState.selectedSession?.name || '';
-  let totalSets=0, totalVol=0;
-  liveState.exercises.forEach(ex => { ex.sets.forEach(s => { totalSets++; totalVol+=s.weight*s.reps; }); });
-  const setsEl = document.getElementById('ls-stat-sets');
-  const volEl = document.getElementById('ls-stat-vol');
-  if (setsEl) setsEl.textContent = totalSets;
-  if (volEl) volEl.textContent = totalVol.toLocaleString();
-  const listEl = document.getElementById('ls-summary-list');
-  if (listEl) listEl.innerHTML = liveState.exercises.map(ex =>
-    '<div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:8px">' +
-    '<div style="font-weight:500;font-size:14px;color:var(--text);margin-bottom:8px">'+ex.name+'</div>' +
-    ex.sets.map(s =>
-      '<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--surface2)">' +
-      '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">SET '+s.set+'</div>' +
-      '<div style="font-family:Bebas Neue,sans-serif;font-size:14px;color:var(--text);letter-spacing:0.05em">'+s.weight+' lbs × '+s.reps+'</div>' +
-      '<div style="font-family:DM Mono,monospace;font-size:9px;color:var(--accent)">'+(s.rir||'—')+'</div>' +
-      '</div>'
-    ).join('') +
-    '</div>'
-  ).join('');
-  liveShowScreen('ls-summary');
+  if (!liveState) return;
+  if (liveState.phase === 'lifting' || (liveState.phase === 'reps' && liveState.editIdx === null)) { showToast('Finish this set first'); return; }
+  if (!liveState.exercises.some(e => e.sets.length)) { showToast('Log at least one set first'); return; }
+  liveState.phase = 'ready'; liveState.editIdx = null;
+  liveGo('summary');
 }
 
-function liveSaveSession() {
-  const name = (document.getElementById('ls-summary-name')?.value || '').trim() || 'Live Session';
-  const dateInput = document.getElementById('ls-summary-date')?.value;
-  const sessionDate = dateInput ? new Date(dateInput+'T12:00:00').toISOString() : new Date().toISOString();
+function liveViewSummary(root) {
+  const done = liveState.exercises.filter(e => e.sets.length);
+  const sets = done.reduce((n,e) => n + e.sets.length, 0);
+  const vol = done.reduce((v,e) => v + e.sets.reduce((a,s) => a + s.weight*s.reps, 0), 0);
+  const sec = lvEl('div','lv-sec');
+  const name = lvEl('input','input'); name.type = 'text'; name.id = 'lv-name'; name.value = liveState.name;
+  name.oninput = () => { liveState.name = name.value; livePersist(); };
+  const date = lvEl('input','input'); date.type = 'date'; date.id = 'lv-date'; date.value = liveLocalDate(new Date(liveState.startedAt));
+  const stat = (v,l) => lvAdd(lvEl('div','stat-card'), lvEl('div','stat-value',v), lvEl('div','stat-label',l));
+  lvAdd(sec, lvEl('button','lv-back','← Keep training',() => liveGo('board')), lvEl('div','lv-h','Workout summary'),
+    lvAdd(lvEl('div','lv-grid2'), stat(sets,'Sets'), stat(Math.round(vol).toLocaleString(),'Volume (lbs)')),
+    lvEl('div','lv-label','Name'), name, lvEl('div','lv-label','Date'), date);
+  done.forEach(e => lvAdd(sec, lvAdd(lvEl('div','lv-item'), lvAdd(lvEl('div','lv-item-main'), lvEl('div','lv-item-title',e.name), lvEl('div','lv-item-sub',e.sets.map(liveSetText).join(',  '))))));
+  lvAdd(sec, lvEl('button','lv-btn','Save workout',() => liveSaveSession(date.value)), lvEl('button','lv-link','Discard workout',liveDiscardSession));
+  root.appendChild(sec);
+}
+
+function liveSaveSession(dateStr) {
   const state = getState();
-  let totalSets=0, totalVol=0;
-  const exercises = liveState.exercises.map(ex => {
-    const sets = ex.sets.map(s => { totalSets++; totalVol+=s.weight*s.reps; return {reps:s.reps, weight:s.weight, rir:s.rir}; });
-    return {name:ex.name, exType:'strength', sets, metrics:['reps','weight']};
+  const date = new Date((dateStr || liveLocalDate()) + 'T12:00:00').toISOString();
+  const now = new Date().toISOString();
+  let prCount = 0;
+  const exercises = liveState.exercises.filter(e => e.sets.length).map(ex => {
+    const type = getExerciseType(ex.name);
+    const key = ex.name.toLowerCase().replace(/\s+/g, '_');
+    const sets = ex.sets.map(s => {
+      const set = {reps:s.reps, weight:s.weight, rir:s.rir};
+      const old = state.prs.strength[key];
+      if (!s.weight) {
+        set.bodyweight = true;
+        if (!old || !old.bwReps || s.reps > old.bwReps) {
+          state.prs.strength[key] = Object.assign({}, old, {name:ex.name, bwReps:s.reps, date}); set.isPR = true; prCount++;
+        }
+      } else if (!old || s.weight > (old.weight||0) || (s.weight === old.weight && s.reps > (old.reps||0))) {
+        state.prs.strength[key] = Object.assign({}, old, {name:ex.name, weight:s.weight, reps:s.reps, date}); set.isPR = true; prCount++;
+      }
+      return set;
+    });
+    return {name:ex.name, exType:type === 'core' ? 'core' : 'strength', sets, metrics:['reps','weight']};
   });
   const session = {
-    id: Date.now().toString(),
-    type: 'unified',
-    status: 'completed',
-    name,
-    date: sessionDate,
-    completedAt: new Date().toISOString(),
-    exercises,
-    newPRs: 0,
-    source: 'live'
+    id: liveState.plannedId || Date.now().toString(), type:'unified', status:'completed',
+    name:(liveState.name||'').trim() || 'Live Workout', date, updatedAt:now, completedAt:now,
+    exercises, newPRs:prCount, source:'live'
   };
-  state.sessions.push(session);
+  const idx = state.sessions.findIndex(s => s.id === session.id);
+  if (idx > -1) state.sessions[idx] = session; else state.sessions.push(session);
   saveState(state);
-  const savedNameEl = document.getElementById('ls-saved-name');
-  const savedStatsEl = document.getElementById('ls-saved-stats');
-  if (savedNameEl) savedNameEl.textContent = name + ' · ' + new Date(sessionDate).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
-  if (savedStatsEl) savedStatsEl.textContent = totalSets+' sets · '+totalVol.toLocaleString()+' lbs volume';
-  liveShowScreen('ls-saved');
-  showToast('Workout saved! 💪');
+  liveState = null; livePersist();
+  showPage('log');
+  showToast(prCount ? 'Workout saved with ' + prCount + ' PR' + (prCount > 1 ? 's' : '') : 'Workout saved');
 }
 
 function liveDiscardSession() {
-  if (confirm('Discard this session? All data will be lost.')) {
-    liveReset();
+  showConfirm('Discard workout', 'Sets from this workout will be deleted. This cannot be undone.', () => {
+    liveState = null; livePersist(); liveGo('start');
+  });
+}
+
+// ── RUNNING ──
+function liveChallengeRuns() {
+  const runs = [];
+  getState().sessions.forEach(s => {
+    if (s.status === 'planned') return;
+    const d = new Date(s.date);
+    if (d.getFullYear() !== RUN_CHALLENGE.year || d.getMonth() !== RUN_CHALLENGE.month) return;
+    (s.exercises||[]).forEach(e => {
+      const mi = e.exType === 'treadmill' && e.metrics ? parseFloat(e.metrics.miles) || 0 : 0;
+      if (mi) runs.push({name:e.name, date:s.date, miles:mi, min:e.metrics.duration_min || 0, sec:e.metrics.duration_sec || 0});
+    });
+  });
+  return runs.sort((a,b) => new Date(b.date) - new Date(a.date));
+}
+
+function liveRunCard(root) {
+  const C = RUN_CHALLENGE;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const start = new Date(C.year, C.month, 1), end = new Date(C.year, C.month+1, 0);
+  const days = end.getDate();
+  const until = Math.round((start - today)/864e5);
+  const miles = liveChallengeRuns().reduce((n,r) => n + r.miles, 0);
+  const left = Math.max(0, C.goal - miles);
+  const sec = lvEl('div','lv-sec');
+  const card = lvEl('div','lv-run');
+  lvAdd(card, lvAdd(lvEl('div','lv-row'), lvEl('div','lv-item-title',C.title), lvEl('div','lv-item-sub',
+    until > 0 ? 'Starts in ' + until + (until === 1 ? ' day' : ' days') : today > end ? 'Finished' : 'Day ' + today.getDate() + ' of ' + days)));
+  const big = lvEl('div','lv-run-miles', (Math.round(miles*100)/100).toString());
+  lvAdd(big, lvEl('span',null,' / ' + C.goal + ' mi'));
+  const track = lvEl('div','lv-track lv-track-run'); const fill = lvEl('div','lv-fill');
+  fill.style.width = Math.min(100, miles/C.goal*100) + '%'; lvAdd(track, fill);
+  let note;
+  if (!left) note = 'Marathon complete.';
+  else if (until > 0) note = 'About ' + (C.goal/days).toFixed(2) + ' miles a day gets you there.';
+  else if (today > end) note = left.toFixed(1) + ' miles short of the goal.';
+  else {
+    const daysLeft = days - today.getDate() + 1;
+    const gap = miles - C.goal/days*today.getDate();
+    note = left.toFixed(1) + ' miles left, ' + (left/daysLeft).toFixed(2) + ' a day. ' + (gap >= 0 ? 'On pace.' : Math.abs(gap).toFixed(1) + ' behind pace.');
   }
+  lvAdd(card, big, track, lvEl('div','lv-item-sub',note), lvEl('button','lv-btn2 lv-btn-run','Log a run',() => liveOpenRun(null)));
+  lvAdd(root, lvAdd(sec, card));
 }
 
-function liveGoToLog() {
-  showPage('log');
+function liveOpenRun(exIdx) {
+  liveRun = {kind:'Treadmill', exIdx, miles:'', min:'', sec:'', date:liveLocalDate()};
+  liveGo('run');
 }
 
-function liveReset() {
-  liveState = {exercises:[],currentExIdx:0,currentSetNum:1,selectedSession:null,selectedRIR:null,restSec:30,restInterval:null,selectedEx:null};
-  liveInit();
+function liveViewRun(root) {
+  const R = liveRun;
+  const sec = lvEl('div','lv-sec');
+  const field = (label, key, type, mode) => {
+    const i = lvEl('input','input'); i.type = type; i.id = 'lv-run-' + key; i.value = R[key];
+    if (mode) { i.inputMode = mode; i.min = '0'; i.step = 'any'; i.placeholder = '0'; }
+    i.oninput = () => { R[key] = i.value; pace(); };
+    return lvAdd(lvEl('div'), lvEl('div','lv-label',label), i);
+  };
+  const paceEl = lvEl('div','lv-sub');
+  const secs = () => (parseInt(R.min)||0)*60 + (parseInt(R.sec)||0);
+  const pace = () => { const mi = parseFloat(R.miles)||0; paceEl.textContent = mi && secs() ? 'Pace: ' + liveClock(secs()/mi) + ' per mile' : 'Time is optional. Add it to see your pace.'; };
+  const kinds = lvEl('div','lv-grid2');
+  ['Treadmill','Outdoor Run'].forEach(k => kinds.appendChild(lvEl('button','lv-tile' + (R.kind === k ? ' on' : ''), k === 'Treadmill' ? 'Treadmill' : 'Outdoor', () => { R.kind = k; liveRender(); })));
+  lvAdd(sec, lvEl('button','lv-back','← Back',() => liveGo(liveState ? 'board' : 'start')), lvEl('div','lv-h','Log a run'), kinds,
+    field('Miles','miles','number','decimal'),
+    lvAdd(lvEl('div','lv-grid2'), field('Minutes','min','number','numeric'), field('Seconds','sec','number','numeric')),
+    paceEl, field('Date','date','date'), lvEl('button','lv-btn','Save run',liveSaveRun));
+  pace();
+  const runs = liveChallengeRuns();
+  if (runs.length) {
+    sec.appendChild(lvEl('div','lv-label','Challenge runs'));
+    runs.forEach(r => sec.appendChild(lvAdd(lvEl('div','lv-item'), lvAdd(lvEl('div','lv-item-main'), lvEl('div','lv-item-title',r.miles + ' mi'),
+      lvEl('div','lv-item-sub', fmtDate(r.date) + ' · ' + r.name + (r.min || r.sec ? ' · ' + liveClock(r.min*60 + r.sec) : ''))))));
+  }
+  root.appendChild(sec);
+}
+
+function liveSaveRun() {
+  const R = liveRun;
+  const miles = parseFloat(R.miles) || 0;
+  if (miles <= 0) { showToast('Enter your miles'); return; }
+  if (!R.date) { showToast('Choose a date'); return; }
+  const total = (parseInt(R.min)||0)*60 + (parseInt(R.sec)||0);
+  const metrics = {miles};
+  if (total > 0) {
+    metrics.duration_min = Math.floor(total/60); metrics.duration_sec = total%60;
+    metrics.speed_mph = Math.round(miles/(total/3600)*10)/10;
+  }
+  const state = getState();
+  const date = new Date(R.date + 'T12:00:00').toISOString(), now = new Date().toISOString();
+  const key = R.kind.toLowerCase().replace(/\s+/g,'_');
+  const pr = Object.assign({}, state.prs.cardio[key]);
+  let isPR = false;
+  if (miles > (pr.bestDistance||0)) { pr.bestDistance = miles; isPR = true; }
+  if (total > 0) {
+    const mileTime = Math.round(total/60/miles*10)/10;
+    if (!pr.bestMileTime || mileTime < pr.bestMileTime) { pr.bestMileTime = mileTime; isPR = true; }
+  }
+  if (isPR) state.prs.cardio[key] = Object.assign(pr, {name:R.kind, date});
+  state.sessions.push({id:Date.now().toString(), type:'unified', status:'completed', name:miles + ' mi run', date, updatedAt:now, completedAt:now,
+    exercises:[{name:R.kind, exType:'treadmill', metrics}], newPRs:isPR ? 1 : 0, source:'live'});
+  saveState(state);
+  if (liveState && R.exIdx !== null && liveState.exercises[R.exIdx]) { liveState.exercises[R.exIdx].runDone = true; livePersist(); }
+  liveGo(liveState ? 'board' : 'start');
+  showToast('Run saved: ' + miles + ' mi');
 }
 
 
@@ -5518,7 +5410,7 @@ function renderDashPRsCompact() {
   if (!el) return;
   const prs = getState().prs || {};
   const strength = prs.strength || {};
-  const entries = Object.entries(strength).sort((a,b) => b[1].weight - a[1].weight).slice(0,4);
+  const entries = Object.entries(strength).sort((a,b) => (b[1].weight||0) - (a[1].weight||0)).slice(0,4);
   if (!entries.length) {
     el.innerHTML = '<div style="font-family:DM Mono,monospace;font-size:11px;color:var(--text3);text-align:center;padding:10px 0">No PRs yet</div>';
     return;
@@ -5527,8 +5419,8 @@ function renderDashPRsCompact() {
     entries.map(([name, pr]) =>
       '<div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px;cursor:pointer" onclick="showPage(\'prs\')">' +
       '<div style="font-size:12px;color:var(--text2);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + name + '</div>' +
-      '<div style="font-family:Bebas Neue,sans-serif;font-size:18px;color:var(--accent);letter-spacing:0.05em">' + pr.weight + ' lbs</div>' +
-      '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">' + pr.reps + ' reps</div>' +
+      '<div style="font-family:Bebas Neue,sans-serif;font-size:18px;color:var(--accent);letter-spacing:0.05em">' + (pr.weight ? pr.weight + ' lbs' : 'BW') + '</div>' +
+      '<div style="font-family:DM Mono,monospace;font-size:10px;color:var(--text3)">' + (pr.weight ? pr.reps : pr.bwReps) + ' reps</div>' +
       '</div>'
     ).join('') +
     '</div>';
