@@ -1287,13 +1287,14 @@ select.input { appearance: none; }
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn btn-primary" style="flex:1" onclick="syncNowOnly()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-        Push to Gist
+        Sync now
       </button>
       <button class="btn btn-secondary" style="flex:1" onclick="pullFromGist()">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-        Pull from Gist
+        Pull only
       </button>
     </div>
+    <div style="margin-top:12px;font-size:13px;color:#a8a8a8;line-height:1.5">Syncs workouts, food logs, saved meals, foods, weigh-ins and PRs. Changes also sync by themselves a few seconds after you save.</div>
     <div id="sync-result" style="margin-top:12px;font-family:DM Mono,monospace;font-size:12px;color:var(--text2)"></div>
   </div>
 
@@ -1318,11 +1319,14 @@ select.input { appearance: none; }
 
   <div class="section">
     <div class="section-title" style="color:#e8ff47">Export &amp; Backup</div>
-    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:14px">Download a full snapshot of all your FORGE data as a JSON file. Use this to back up or migrate your data.</div>
+    <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--text3);margin-bottom:14px;font-size:13px;color:#a8a8a8;line-height:1.5;font-family:'DM Sans',sans-serif">Save a file with all your FORGE data, or add back anything missing from an earlier backup. Your GitHub token and API key are never included.</div>
+    <div id="backup-info" style="font-size:13px;color:#a8a8a8;line-height:1.5;margin-bottom:14px"></div>
     <button class="btn btn-secondary btn-full" onclick="exportBackup()">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;vertical-align:middle"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Download Backup (.json)
+      Save a backup
     </button>
+    <button class="btn btn-secondary btn-full" style="margin-top:8px" onclick="document.getElementById('restore-file').click()">Restore from a backup</button>
+    <input type="file" id="restore-file" accept=".json,application/json" style="display:none" onchange="onRestoreFile(this)">
   </div>
 
   <div class="section">
@@ -1606,12 +1610,29 @@ select.input { appearance: none; }
 // ============================================================
 // DATA LAYER
 // ============================================================
+// Local calendar date as YYYY-MM-DD. Never use toISOString() for this: it is UTC,
+// so evenings in the US would land on the next day.
+function localDateStr(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
 const DB = {
   get: (key, fallback = null) => {
     try { const v = localStorage.getItem('forge_' + key); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
   },
+  // Writes without recording a change. Only for sync results and internal flags.
+  raw: (key, val) => {
+    try { localStorage.setItem('forge_' + key, JSON.stringify(val)); return true; } catch(e) { console.error(e); return false; }
+  },
+  // Normal write. Edits and deletions in synced data are time-stamped here, so every
+  // screen that saves through DB.set syncs correctly without extra code.
   set: (key, val) => {
-    try { localStorage.setItem('forge_' + key, JSON.stringify(val)); } catch(e) { console.error(e); }
+    const changed = syncStamp(key, val);
+    const ok = DB.raw(key, val);
+    if (!ok) showToast('Could not save: storage is full');
+    if (changed) scheduleAutoSync();
+    return ok;
   }
 };
 
@@ -1815,7 +1836,7 @@ const blockMetaState = {};
 function openLogModal() {
   document.getElementById('exercises-container').innerHTML = '';
   document.getElementById('strength-session-name').value = '';
-  const todayStr = new Date().toISOString().slice(0,10);
+  const todayStr = localDateStr();
   const dateEl = document.getElementById('session-date');
   if (dateEl) dateEl.value = todayStr;
   exerciseCount = 0;
@@ -2703,7 +2724,7 @@ function editSession(id, mode) {
   // Pre-populate the log modal with the session's data
   document.getElementById('strength-session-name').value = s.name;
   const editDateEl = document.getElementById('session-date');
-  if (editDateEl && s.date) editDateEl.value = s.date.slice(0, 10);
+  if (editDateEl && s.date) editDateEl.value = localDateStr(new Date(s.date));
   document.getElementById('exercises-container').innerHTML = '';
   exerciseCount = 0;
   Object.keys(blockMetaState).forEach(k => delete blockMetaState[k]);
@@ -2885,6 +2906,7 @@ function loadSettingsPage() {
   renderPhilosophyCard(philosophy);
 
   updateDataSize();
+  renderBackupInfo();
 }
 
 const DEFAULT_PHILOSOPHY = `NSCA Strength & Hypertrophy Guidelines: Strength days at 85%+ 1RM, 1-6 reps, 2-5 min rest; Hypertrophy days at 67-85% 1RM, 6-12 reps, 30-90s rest; 10+ weekly sets per muscle group minimum.
@@ -2959,175 +2981,277 @@ function saveGitHubSettings() {
   if (!token) { alert('Enter your GitHub token.'); return; }
   const existing = DB.get('settings', {});
   DB.set('settings', Object.assign({}, existing, { ghToken: token, gistId }));
-  showToast('Settings saved — use Pull to restore data');
+  showToast('Settings saved. Tap Sync now.');
 }
 
-async function syncToGist() {
-  const settings = DB.get('settings', {});
-  if (!settings.ghToken) { showToast('Set GitHub token in Settings first.'); return; }
+// ============================================================
+// SYNC ENGINE
+// Every record has a key and, once edited, a change time in `syncMeta`:
+//   positive = last edited, negative = deleted.
+// Merging compares those times, so the newest edit or deletion wins and
+// nothing is dropped just because one side has not seen it.
+// ============================================================
+const SYNC_LISTS = ['sessions','programs','vault','foodVault','savedMeals','weightLog','foodLogs'];
+const SYNC_SINGLES = ['philosophy','nutritionProfile'];
+const SYNC_NAMES = {sessions:'workout', programs:'program', vault:'exercise', foodVault:'food', savedMeals:'saved meal', weightLog:'weigh-in', foodLogs:'food log entry'};
+let syncTimer = null, syncBusy = false, syncAgain = false, syncChanges = 0;
 
-  setSyncStatus('syncing', 'Syncing...');
-  const resultEl = document.getElementById('sync-result');
-  if (resultEl) resultEl.textContent = 'Pushing data...';
-
-  const state = getState();
-  const data = { sessions: state.sessions, programs: state.programs, prs: state.prs, vault: getVault(), foodVault: getFoodVault(), savedMeals: getSavedMeals(), philosophy: getPhilosophy(), weightLog: DB.get('weightLog', []), lastSync: new Date().toISOString() };
-
-  try {
-    let url = 'https://api.github.com/gists';
-    let method = 'POST';
-    if (settings.gistId) { url += '/' + settings.gistId; method = 'PATCH'; }
-
-    const res = await fetch(url, {
-      method,
-      headers: { Authorization: 'token ' + settings.ghToken, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ description: 'FORGE Workout Tracker Data', public: false, files: { 'forge_data.json': { content: JSON.stringify(data, null, 2) } } })
+// Turn a stored value into {recordKey: record}
+function syncMap(key, val) {
+  const map = {};
+  if (val === null || val === undefined) return map;
+  const put = (k, rec) => { let id = k, n = 2; while (id in map) id = k + '#' + n++; map[id] = rec; };
+  if (SYNC_SINGLES.includes(key)) { if (val !== '') map.value = val; return map; }
+  if (key === 'foodLogs') {
+    Object.keys(val).forEach(date => {
+      const day = val[date] || {};
+      Object.keys(day.meals || {}).forEach(meal => (day.meals[meal] || []).forEach(e =>
+        put(date + '|' + meal + '|' + (e.id || e.name + '|' + e.calories), {date, meal, entry:e})));
+      const rest = Object.assign({}, day); delete rest.meals; if (!rest.water) delete rest.water;
+      if (Object.keys(rest).length) put(date + '|day', {date, day:rest});
     });
-
-    if (!res.ok) throw new Error('GitHub API error: ' + res.status);
-    const json = await res.json();
-
-    if (!settings.gistId) {
-      settings.gistId = json.id;
-      DB.set('settings', settings);
-      const gistInput = document.getElementById('gh-gist-id');
-      if (gistInput) gistInput.value = json.id;
-    }
-
-    DB.set('lastSync', new Date().toISOString());
-    setSyncStatus('synced', 'Synced ' + new Date().toLocaleTimeString());
-    if (resultEl) resultEl.textContent = '✓ Pushed to Gist: ' + json.id;
-    showToast('Synced to GitHub!');
-  } catch (e) {
-    setSyncStatus('error', 'Sync failed');
-    if (resultEl) resultEl.textContent = '✗ Error: ' + e.message;
-    showToast('Sync failed: ' + e.message);
+    return map;
   }
+  (Array.isArray(val) ? val : []).forEach(r => { if (r) put(String(key === 'weightLog' ? r.date : r.id), r); });
+  return map;
 }
 
-async function syncNowOnly() {
-  const settings = DB.get('settings', {});
-  if (!settings.ghToken || !settings.gistId) { alert('Save your token and Gist ID first.'); return; }
-  const resultEl = document.getElementById('sync-result');
-  if (resultEl) resultEl.textContent = 'Syncing...';
-  setSyncStatus('syncing', 'Syncing...');
-  try {
-    // Step 1: Pull current Gist data
-    const res = await fetch('https://api.github.com/gists/' + settings.gistId, {
-      headers: { Authorization: 'token ' + settings.ghToken }
+function syncUnmap(key, map) {
+  const recs = Object.values(map);
+  if (SYNC_SINGLES.includes(key)) return 'value' in map ? map.value : null;
+  if (key === 'foodLogs') {
+    const logs = {};
+    recs.forEach(r => {
+      const day = logs[r.date] = logs[r.date] || {meals:{breakfast:[],lunch:[],dinner:[],snacks:[]}, water:0};
+      if (r.day) Object.assign(day, r.day);
+      else (day.meals[r.meal] = day.meals[r.meal] || []).push(r.entry);
     });
-    if (!res.ok) throw new Error('GitHub API: ' + res.status);
-    const gist = await res.json();
-    const remoteContent = gist.files['forge_data.json']?.content;
-    const remote = remoteContent ? JSON.parse(remoteContent) : {};
-
-    // Step 2: Build local state
-    const local = {
-      sessions: getState().sessions,
-      programs: getState().programs,
-      prs: getState().prs,
-      vault: getVault()
-    };
-
-    // Step 3: Merge — local + remote, newest wins per ID
-    const merged = mergeState(local, remote);
-    const summary = getMergeSummary(local, merged);
-
-    // Step 4: Save merged result to localStorage
-    DB.set('sessions', merged.sessions);
-    DB.set('programs', merged.programs);
-    DB.set('prs', merged.prs);
-    DB.set('vault', merged.vault);
-
-    // Step 5: Push merged result back to Gist
-    const payload = {
-      sessions: merged.sessions,
-      programs: merged.programs,
-      prs: merged.prs,
-      vault: merged.vault,
-      philosophy: DB.get('philosophy', ''),
-      lastSync: new Date().toISOString()
-    };
-    const pushRes = await fetch('https://api.github.com/gists/' + settings.gistId, {
-      method: 'PATCH',
-      headers: { Authorization: 'token ' + settings.ghToken, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ files: { 'forge_data.json': { content: JSON.stringify(payload) } } })
-    });
-    if (!pushRes.ok) throw new Error('Push failed: ' + pushRes.status);
-
-    setSyncStatus('synced', 'Synced ' + new Date().toLocaleTimeString());
-    if (resultEl) resultEl.textContent = '✓ ' + summary + ' — ' + new Date().toLocaleTimeString();
-    showToast(summary);
-    renderDashboard();
-  } catch(e) {
-    setSyncStatus('error', 'Sync failed');
-    if (resultEl) resultEl.textContent = '✗ Error: ' + e.message;
-    showToast('Sync failed: ' + e.message);
+    return logs;
   }
+  if (key === 'sessions') return recs.sort((a,b) => new Date(b.date) - new Date(a.date));
+  if (key === 'vault') return recs.filter(isExercise).sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  if (key === 'weightLog') return recs.sort((a,b) => a.date.localeCompare(b.date));
+  return recs;
 }
 
-async function pullFromGist() {
-  const settings = DB.get('settings', {});
-  if (!settings.ghToken || !settings.gistId) { alert('Save token and Gist ID first.'); return; }
+// Built-in items are never treated as edits, so a fresh install cannot overwrite your changes
+function syncIsSeed(key, rec) {
+  const seeds = key === 'vault' ? VAULT_SEED : key === 'foodVault' ? FOOD_VAULT_SEED : key === 'savedMeals' ? SAVED_MEALS_SEED : null;
+  const s = seeds && seeds.find(x => x.id === rec.id);
+  return !!s && JSON.stringify(s) === JSON.stringify(rec);
+}
+function syncDeleted(key, id) { return ((DB.get('syncMeta', {})[key] || {})[id] || 0) < 0; }
 
-  const resultEl = document.getElementById('sync-result');
-  if (resultEl) resultEl.textContent = 'Pulling from Gist...';
-  setSyncStatus('syncing', 'Pulling...');
+// Record what changed between the stored value and the new one. Returns true if anything did.
+function syncStamp(key, val) {
+  if (key === 'prs') return JSON.stringify(DB.get('prs', null)) !== JSON.stringify(val);
+  if (!SYNC_LISTS.includes(key) && !SYNC_SINGLES.includes(key)) return false;
+  if (val === null || val === undefined) return false;
+  const before = syncMap(key, DB.get(key, null)), after = syncMap(key, val);
+  const all = DB.get('syncMeta', {}), meta = all[key] = all[key] || {};
+  let changed = false;
+  const mark = (k, sign) => { meta[k] = sign * Math.max(Date.now(), Math.abs(meta[k]||0) + 1); changed = true; };
+  Object.keys(after).forEach(k => {
+    if (!(k in before)) { if (!(syncIsSeed(key, after[k]) && !(meta[k] < 0))) mark(k, 1); }
+    else if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) mark(k, 1);
+  });
+  Object.keys(before).forEach(k => { if (!(k in after)) mark(k, -1); });
+  if (changed) DB.raw('syncMeta', all);
+  return changed;
+}
 
-  try {
-    const res = await fetch('https://api.github.com/gists/' + settings.gistId, {
-      headers: { Authorization: 'token ' + settings.ghToken }
-    });
-    if (!res.ok) throw new Error('GitHub API: ' + res.status);
-    const gist = await res.json();
-    const remoteContent = gist.files['forge_data.json']?.content;
-    if (!remoteContent) throw new Error('No forge_data.json in Gist');
-    const remote = JSON.parse(remoteContent);
+// Best known edit time for records saved before change times existed
+function syncTime(key, rec, stamp) {
+  if (stamp > 0) return stamp;
+  const r = key === 'foodLogs' ? (rec.entry || {}) : rec;
+  return new Date(r.updatedAt || r.completedAt || r.loggedAt || 0).getTime() || 0;
+}
+function syncCompleted(s) { return s.status === 'completed' || (!s.status && s.exercises && s.exercises.length > 0); }
 
-    // Conflict detection: warn if local data is newer than cloud
-    const localLastSync = DB.get('lastSync', null);
-    const remoteLastSync = remote.lastSync || null;
-    if (localLastSync && remoteLastSync && localLastSync > remoteLastSync) {
-      const localTime = new Date(localLastSync).toLocaleString();
-      const remoteTime = new Date(remoteLastSync).toLocaleString();
-      const proceed = confirm('\u26a0\ufe0f Local data is newer than cloud.\n\nLocal: ' + localTime + '\nCloud: ' + remoteTime + '\n\nPull anyway? Local changes will be overwritten.');
-      if (!proceed) {
-        setSyncStatus('idle', 'Pull cancelled');
-        if (resultEl) resultEl.textContent = '\u2014 Pull cancelled (local is newer)';
-        return;
+function syncMergeOne(key, localVal, remoteVal, lm, rm) {
+  const L = syncMap(key, localVal), R = syncMap(key, remoteVal);
+  const out = {}, meta = {};
+  let added = 0, touched = false;
+  new Set([...Object.keys(L), ...Object.keys(R), ...Object.keys(lm), ...Object.keys(rm)]).forEach(k => {
+    const l = L[k], r = R[k], ls = lm[k] || 0, rs = rm[k] || 0;
+    if (l !== undefined && r !== undefined) {
+      if (JSON.stringify(l) === JSON.stringify(r)) {
+        out[k] = l; const t = Math.max(ls, rs); if (t > 0) meta[k] = t; return;
       }
-    }
+      const lt = syncTime(key, l, ls), rt = syncTime(key, r, rs);
+      let useLocal = lt >= rt;
+      if (lt === rt && syncIsSeed(key, l)) useLocal = false;
+      // A finished workout always beats the plan it came from
+      if (key === 'sessions' && syncCompleted(l) !== syncCompleted(r)) useLocal = syncCompleted(l);
+      out[k] = useLocal ? l : r; if (!useLocal) touched = true;
+      meta[k] = Math.max(lt, rt) || Date.now();
+    } else if (l !== undefined) {
+      if (rs < 0 && -rs >= syncTime(key, l, ls)) { meta[k] = rs; touched = true; }
+      else { out[k] = l; if (ls > 0) meta[k] = ls; }
+    } else if (r !== undefined) {
+      if (ls < 0 && -ls >= syncTime(key, r, rs)) meta[k] = ls;
+      else { out[k] = r; added++; touched = true; if (rs > 0) meta[k] = rs; }
+    } else { const t = Math.min(ls, rs); if (t < 0) meta[k] = t; }
+  });
+  return {value:syncUnmap(key, out), meta, added, touched};
+}
 
-    // Merge remote into local — never overwrite, always combine
-    const local = {
-      sessions: getState().sessions,
-      programs: getState().programs,
-      prs: getState().prs,
-      vault: getVault()
-    };
+function syncReadLocal() {
+  const data = {prs:DB.get('prs', {strength:{}, cardio:{}}), meta:DB.get('syncMeta', {})};
+  SYNC_LISTS.forEach(k => { data[k] = DB.get(k, k === 'foodLogs' ? {} : []); });
+  SYNC_SINGLES.forEach(k => { data[k] = DB.get(k, null); });
+  data.foodVault = getFoodVault(); data.savedMeals = getSavedMeals();
+  return data;
+}
 
-    const merged = mergeState(local, remote);
-    const summary = getMergeSummary(local, merged);
+function syncCheck(data) {
+  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+  if (!isObj(data)) return false;
+  return SYNC_LISTS.every(k => data[k] === undefined || data[k] === null || (k === 'foodLogs' ? isObj(data[k]) : Array.isArray(data[k])))
+    && (!data.prs || isObj(data.prs)) && (!data.meta || isObj(data.meta));
+}
 
-    // Save merged result
-    DB.set('sessions', merged.sessions);
-    DB.set('programs', merged.programs);
-    DB.set('prs', merged.prs);
-    DB.set('vault', merged.vault);
-    if (remote.foodVault && remote.foodVault.length) DB.set('foodVault', remote.foodVault);
-    if (remote.savedMeals && remote.savedMeals.length) DB.set('savedMeals', remote.savedMeals);
-    if (remote.philosophy) DB.set('philosophy', remote.philosophy);
-    if (remote.weightLog && remote.weightLog.length) DB.set('weightLog', remote.weightLog);
+function syncMerge(local, remote) {
+  const lm = local.meta || {}, rm = remote.meta || {};
+  const out = {meta:{}}, parts = [];
+  let touched = false;
+  SYNC_LISTS.concat(SYNC_SINGLES).forEach(k => {
+    const m = syncMergeOne(k, local[k], remote[k], lm[k] || {}, rm[k] || {});
+    out[k] = m.value; out.meta[k] = m.meta; touched = touched || m.touched;
+    if (m.added && SYNC_NAMES[k]) parts.push(m.added + ' ' + (m.added === 1 ? SYNC_NAMES[k] : SYNC_NAMES[k].replace(/y$/, 'ie') + 's'));
+  });
+  // Records cleared on one device should not return from the other
+  const lr = lm.prsCleared || 0, rr = rm.prsCleared || 0, cut = Math.max(lr, rr);
+  const keep = (prs, own) => {
+    const res = {strength:{}, cardio:{}};
+    ['strength','cardio'].forEach(t => Object.entries((prs && prs[t]) || {}).forEach(([k,p]) => {
+      if (p && (own >= cut || new Date(p.date || 0).getTime() > cut)) res[t][k] = p;
+    }));
+    return res;
+  };
+  if (cut) out.meta.prsCleared = cut;
+  out.prs = mergePRs(keep(local.prs, lr), keep(remote.prs, rr));
+  if (JSON.stringify(out.prs) !== JSON.stringify(local.prs)) touched = true;
+  return {data:out, touched, summary:parts.length ? 'Added ' + parts.join(', ') : touched ? 'Updated from cloud' : 'Everything is in sync'};
+}
 
-    setSyncStatus('synced', 'Pulled ' + new Date().toLocaleTimeString());
-    if (resultEl) resultEl.textContent = '✓ ' + summary + ' — ' + new Date().toLocaleTimeString();
-    renderDashboard();
-    showToast(summary);
-  } catch (e) {
-    setSyncStatus('error', 'Pull failed');
-    if (resultEl) resultEl.textContent = '✗ Error: ' + e.message;
-    showToast('Pull failed: ' + e.message);
+function syncApply(data) {
+  let ok = true;
+  SYNC_LISTS.concat(['prs']).forEach(k => { ok = DB.raw(k, data[k]) && ok; });
+  SYNC_SINGLES.forEach(k => { if (data[k] !== null && data[k] !== undefined) ok = DB.raw(k, data[k]) && ok; });
+  ok = DB.raw('syncMeta', data.meta) && ok;
+  if (!ok) throw new Error('storage on this device is full');
+}
+
+function syncPayload(data) {
+  return JSON.stringify(Object.assign({version:2}, data, {lastSync:new Date().toISOString()}));
+}
+
+async function syncFetchRemote(settings) {
+  const res = await fetch('https://api.github.com/gists/' + settings.gistId, {cache:'no-store', headers:{Authorization:'token ' + settings.ghToken}});
+  if (res.status === 401) throw new Error('GitHub did not accept the token');
+  if (res.status === 404) throw new Error('that Gist ID was not found');
+  if (!res.ok) throw new Error('GitHub error ' + res.status);
+  const file = ((await res.json()).files || {})['forge_data.json'];
+  if (!file) return {};
+  let text = file.content;
+  if (file.truncated) { // GitHub shortens files over 1 MB
+    const raw = await fetch(file.raw_url, {cache:'no-store'});
+    if (!raw.ok) throw new Error('could not download the full cloud copy');
+    text = await raw.text();
   }
+  if (!text || !text.trim()) return {};
+  let data = null;
+  try { data = JSON.parse(text); } catch(e) {}
+  if (!syncCheck(data)) throw new Error('the cloud copy looks damaged, so nothing was changed');
+  return data;
+}
+
+// Always: download, merge, save here, then upload the merged result
+async function runSync(opts) {
+  opts = opts || {};
+  const settings = DB.get('settings', {});
+  if (syncBusy) { syncAgain = true; return; }
+  syncBusy = true;
+  const resultEl = document.getElementById('sync-result');
+  const say = t => { if (resultEl) resultEl.textContent = t; };
+  setSyncStatus('syncing', 'Syncing...');
+  if (!opts.silent) say('Syncing...');
+  try {
+    const remote = await syncFetchRemote(settings);
+    const seen = syncChanges;
+    const merged = syncMerge(syncReadLocal(), remote); // read after the download, so nothing typed meanwhile is lost
+    syncApply(merged.data);
+    if (!opts.pullOnly) {
+      const res = await fetch('https://api.github.com/gists/' + settings.gistId, {
+        method:'PATCH', headers:{Authorization:'token ' + settings.ghToken, 'Content-Type':'application/json'},
+        body:JSON.stringify({files:{'forge_data.json':{content:syncPayload(merged.data)}}})
+      });
+      if (!res.ok) throw new Error(res.status === 403 || res.status === 404 ? 'the token cannot write to that Gist' : 'upload failed (' + res.status + ')');
+      if (syncChanges === seen) DB.raw('syncPending', false);
+      DB.raw('lastSync', new Date().toISOString());
+    }
+    const time = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+    setSyncStatus('synced', (opts.pullOnly ? 'Pulled ' : 'Synced ') + time);
+    say('✓ ' + merged.summary + ' (' + time + ')');
+    if (!opts.silent) showToast(merged.summary);
+    if (merged.touched) refreshVisiblePage();
+  } catch(e) {
+    const offline = navigator.onLine === false;
+    const msg = offline ? 'You are offline. Your data is saved here and will sync later.' : 'Sync failed: ' + e.message;
+    setSyncStatus('error', offline ? 'Offline' : 'Sync failed');
+    say(msg);
+    if (!opts.silent) showToast(offline ? 'Offline: will sync later' : 'Sync failed');
+  } finally {
+    syncBusy = false;
+    if (syncAgain) { syncAgain = false; scheduleAutoSync(); }
+  }
+}
+
+// Runs a few seconds after any change, once a token and Gist ID are saved
+function scheduleAutoSync() {
+  syncChanges++;
+  const settings = DB.get('settings', {});
+  if (!settings.ghToken || !settings.gistId) return;
+  DB.raw('syncPending', true);
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => runSync({silent:true}), 4000);
+}
+
+function syncNowOnly() {
+  const settings = DB.get('settings', {});
+  if (!settings.ghToken) { showToast('Save your GitHub token first'); return; }
+  if (settings.gistId) return runSync();
+  showConfirm('Create a new cloud copy?', 'No Gist ID is saved. If you already sync another device, cancel and paste its Gist ID here instead.', createSyncGist);
+}
+
+async function createSyncGist() {
+  const settings = DB.get('settings', {});
+  setSyncStatus('syncing', 'Syncing...');
+  try {
+    const res = await fetch('https://api.github.com/gists', {
+      method:'POST', headers:{Authorization:'token ' + settings.ghToken, 'Content-Type':'application/json'},
+      body:JSON.stringify({description:'FORGE Workout Tracker Data', public:false, files:{'forge_data.json':{content:syncPayload(syncReadLocal())}}})
+    });
+    if (!res.ok) throw new Error('GitHub error ' + res.status);
+    const id = (await res.json()).id;
+    DB.raw('settings', Object.assign(DB.get('settings', {}), {gistId:id}));
+    const input = document.getElementById('gh-gist-id'); if (input) input.value = id;
+    DB.raw('syncPending', false); DB.raw('lastSync', new Date().toISOString());
+    setSyncStatus('synced', 'Synced'); showToast('Cloud copy created');
+  } catch(e) { setSyncStatus('error', 'Sync failed'); showToast('Sync failed: ' + e.message); }
+}
+
+function pullFromGist() {
+  const settings = DB.get('settings', {});
+  if (!settings.ghToken || !settings.gistId) { showToast('Save your token and Gist ID first'); return; }
+  return runSync({pullOnly:true});
+}
+
+function refreshVisiblePage() {
+  const page = document.querySelector('.page.active');
+  const draw = page && {'page-dashboard':renderDashboard, 'page-log':renderLogList, 'page-food':renderFoodPage, 'page-body':renderBodyPage, 'page-prs':renderPRs, 'page-vault':renderVault}[page.id];
+  if (draw) draw();
 }
 
 function setSyncStatus(state, text) {
@@ -3141,8 +3265,9 @@ function setSyncStatus(state, text) {
 // SETTINGS ACTIONS
 // ============================================================
 function confirmClearData() {
-  showConfirm('Clear All Data', 'This will delete all sessions, programs, and PRs. This cannot be undone.', () => {
-    ['sessions','programs','prs'].forEach(k => localStorage.removeItem('forge_' + k));
+  showConfirm('Clear All Data', 'This deletes all workouts, programs and PRs here and, if you sync, in your cloud copy and on your other devices. Food and weigh-ins are kept. This cannot be undone.', () => {
+    const meta = DB.get('syncMeta', {}); meta.prsCleared = Date.now(); DB.raw('syncMeta', meta);
+    DB.set('sessions', []); DB.set('programs', []); DB.set('prs', {strength:{}, cardio:{}});
     renderDashboard();
     renderLogList();
     renderPRs();
@@ -3152,7 +3277,7 @@ function confirmClearData() {
 
 function updateDataSize() {
   let total = 0;
-  ['sessions','programs','prs','settings'].forEach(k => {
+  SYNC_LISTS.concat(['prs','settings','syncMeta']).forEach(k => {
     const v = localStorage.getItem('forge_' + k);
     if (v) total += v.length;
   });
@@ -3688,10 +3813,7 @@ function lvAdd(parent) {
   for (let i = 1; i < arguments.length; i++) if (arguments[i]) parent.appendChild(arguments[i]);
   return parent;
 }
-function liveLocalDate(d) {
-  d = d || new Date();
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
+function liveLocalDate(d) { return localDateStr(d); }
 function liveClock(sec) {
   sec = Math.max(0, Math.round(sec));
   return Math.floor(sec/60) + ':' + String(sec%60).padStart(2,'0');
@@ -4983,184 +5105,45 @@ function renderDashWeightChart() {
 
 
 // ============================================================
-// SESSION 1: ID-BASED MERGE SYNC
+// RECORD MERGING (see SYNC ENGINE for everything else)
 // ============================================================
-// mergeState(local, remote) — pure function, no side effects
-// Returns a single merged state object. Newest always wins.
-// Nothing is ever deleted unless absent from BOTH sides.
-
-function mergeState(local, remote) {
-  return {
-    sessions:  mergeSessions(local.sessions  || [], remote.sessions  || []),
-    programs:  mergePrograms(local.programs  || [], remote.programs  || []),
-    prs:       mergePRs(local.prs  || {strength:{},cardio:{}}, remote.prs || {strength:{},cardio:{}}),
-    vault:     mergeVault(local.vault || [], remote.vault || []),
-  };
-}
-
-// ── Sessions ──
-// Each session has a unique id. On conflict, newest date wins.
-// Planned sessions: if one side has completed and other has planned,
-// completed always wins regardless of date.
-function mergeSessions(local, remote) {
-  const map = {};
-
-  // Index local sessions
-  local.forEach(s => { map[s.id] = s; });
-
-  // Merge remote sessions
-  remote.forEach(r => {
-    const l = map[r.id];
-    if (!l) {
-      // Only on remote — add it
-      map[r.id] = r;
-    } else {
-      // Exists on both — resolve conflict
-      map[r.id] = resolveSessionConflict(l, r);
-    }
-  });
-
-  return Object.values(map).sort((a, b) => new Date(b.date) - new Date(a.date));
-}
-
-function resolveSessionConflict(local, remote) {
-  // Completed always beats planned
-  const localCompleted = local.status === 'completed' || (!local.status && local.exercises && local.exercises.length);
-  const remoteCompleted = remote.status === 'completed' || (!remote.status && remote.exercises && remote.exercises.length);
-
-  if (localCompleted && !remoteCompleted) return local;
-  if (remoteCompleted && !localCompleted) return remote;
-
-  // Both same status — newest updatedAt wins, fall back to date
-  const localTime = new Date(local.updatedAt || local.completedAt || local.date || 0).getTime();
-  const remoteTime = new Date(remote.updatedAt || remote.completedAt || remote.date || 0).getTime();
-  return localTime >= remoteTime ? local : remote;
-}
-
-// ── Programs ──
-// Each program has a unique id. Newest updatedAt or createdAt wins.
-// Active status: if either side has it active, keep it active.
-function renderRunProgramSelect() { /* programs removed */ }
-
-function mergePrograms(local, remote) {
-  const map = {};
-
-  local.forEach(p => { map[p.id] = p; });
-
-  remote.forEach(r => {
-    const l = map[r.id];
-    if (!l) {
-      map[r.id] = r;
-    } else {
-      const localTime = new Date(l.updatedAt || l.createdAt || 0).getTime();
-      const remoteTime = new Date(r.updatedAt || r.createdAt || 0).getTime();
-      const winner = localTime >= remoteTime ? l : r;
-      // Preserve active flag if either side had it
-      winner.active = l.active || r.active;
-      map[r.id] = winner;
-    }
-  });
-
-  return Object.values(map);
-}
 
 // ── PRs ──
-// Always keep the highest value per exercise.
-// Structure: { strength: { "Bench Press": { weight, reps, date } }, cardio: {...} }
+// Keep the best value per exercise from either side.
 function mergePRs(local, remote) {
-  const merged = {
-    strength: Object.assign({}, local.strength || {}),
-    cardio:   Object.assign({}, local.cardio   || {})
-  };
-
-  // Merge strength PRs
-  Object.entries(remote.strength || {}).forEach(([name, remotePR]) => {
-    const localPR = merged.strength[name];
-    if (!localPR) {
-      merged.strength[name] = remotePR;
-    } else {
-      // Keep highest weight; on tie keep most reps
-      if ((remotePR.weight || 0) > (localPR.weight || 0)) {
-        merged.strength[name] = remotePR;
-      } else if ((remotePR.weight || 0) === (localPR.weight || 0) && (remotePR.reps || 0) > (localPR.reps || 0)) {
-        merged.strength[name] = remotePR;
-      }
-    }
+  const out = {strength:{}, cardio:{}};
+  const title = k => k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const union = t => new Set([...Object.keys((local && local[t]) || {}), ...Object.keys((remote && remote[t]) || {})]);
+  union('strength').forEach(k => {
+    const l = (local && local.strength || {})[k], r = (remote && remote.strength || {})[k];
+    if (!l || !r) { out.strength[k] = l || r; return; }
+    const better = (r.weight||0) > (l.weight||0) || ((r.weight||0) === (l.weight||0) && (r.reps||0) > (l.reps||0));
+    const best = Object.assign({}, better ? r : l);
+    const bw = Math.max(l.bwReps||0, r.bwReps||0); if (bw) best.bwReps = bw;
+    out.strength[k] = best;
   });
-
-  // Merge cardio PRs
-  Object.entries(remote.cardio || {}).forEach(([type, remoteCardio]) => {
-    const localCardio = merged.cardio[type];
-    if (!localCardio) {
-      merged.cardio[type] = remoteCardio;
-    } else {
-      // Merge each cardio metric — keep best value
-      merged.cardio[type] = Object.assign({}, remoteCardio, localCardio);
-      // For distance: keep higher; for time: keep lower (faster)
-      Object.keys(remoteCardio).forEach(metric => {
-        const lv = localCardio[metric];
-        const rv = remoteCardio[metric];
-        if (lv !== undefined && rv !== undefined) {
-          // time metrics (contain 'time' or 'pace') — lower is better
-          if (metric.includes('time') || metric.includes('pace')) {
-            merged.cardio[type][metric] = Math.min(lv, rv);
-          } else {
-            // distance/other — higher is better
-            merged.cardio[type][metric] = Math.max(lv, rv);
-          }
-        }
-      });
-    }
+  union('cardio').forEach(k => {
+    const l = (local && local.cardio || {})[k], r = (remote && remote.cardio || {})[k];
+    const best = Object.assign({}, r || {}, l || {});
+    if (l && r) Object.keys(r).forEach(m => {
+      if (typeof l[m] !== 'number' || typeof r[m] !== 'number') return;
+      best[m] = /time|pace/i.test(m) ? Math.min(l[m], r[m]) : Math.max(l[m], r[m]); // faster is better, longer is better
+    });
+    if (!best.name) best.name = title(k); // repairs names blanked by the old merge
+    if (!best.date || isNaN(new Date(best.date))) best.date = new Date().toISOString();
+    out.cardio[k] = best;
   });
-
-  return merged;
+  return out;
 }
 
-// ── Vault ──
-// Union of both sides by id. Local edits win on conflict.
-// New exercises on either side are always added.
+// Food items have calories/protein or food category tags and never belong in the exercise vault
 function isExercise(item) {
-  // Food items have calories/protein or food category tags
   const foodCats = ['meat','vegetables','protein','supplements','snacks','fats'];
   if ('calories' in item || 'protein' in item) return false;
-  if (foodCats.includes(item.category)) return false;
-  return true;
+  return !foodCats.includes(item.category);
 }
 
-function mergeVault(local, remote) {
-  const map = {};
-
-  // Strip food items from both sides before merging
-  const cleanRemote = remote.filter(isExercise);
-  const cleanLocal  = local.filter(isExercise);
-
-  // Index by id — remote first, local overwrites on conflict
-  cleanRemote.forEach(ex => { map[ex.id] = ex; });
-  cleanLocal.forEach(ex =>  { map[ex.id] = ex; });
-
-  return Object.values(map).sort((a, b) => (a.name || '').localeCompare(b.name || ''));
-}
-
-// ── Merge summary ──
-// Returns a human-readable summary of what changed for the toast
-function getMergeSummary(local, merged) {
-  const newSessions = merged.sessions.filter(s =>
-    !local.sessions.find(l => l.id === s.id)
-  ).length;
-  const newPrograms = merged.programs.filter(p =>
-    !local.programs.find(l => l.id === p.id)
-  ).length;
-  const newExercises = merged.vault.filter(v =>
-    !local.vault.find(l => l.id === v.id)
-  ).length;
-
-  const parts = [];
-  if (newSessions) parts.push(newSessions + ' new session' + (newSessions > 1 ? 's' : ''));
-  if (newPrograms) parts.push(newPrograms + ' new program' + (newPrograms > 1 ? 's' : ''));
-  if (newExercises) parts.push(newExercises + ' new exercise' + (newExercises > 1 ? 's' : ''));
-
-  return parts.length ? 'Merged: ' + parts.join(', ') : 'Already in sync';
-}
+function renderRunProgramSelect() { /* programs removed */ }
 
 
 // ============================================================
@@ -5329,9 +5312,9 @@ function renderFoodProfile() {
 
 // ── Training day detection ──
 function isTodayTrainingDay() {
-  const today = new Date().toISOString().slice(0,10);
+  const today = localDateStr();
   const sessions = getState().sessions;
-  return sessions.some(s => s.date && s.date.slice(0,10) === today && s.status !== 'planned');
+  return sessions.some(s => s.date && localDateStr(new Date(s.date)) === today && s.status !== 'planned');
 }
 
 function getTodayTargets() {
@@ -5344,7 +5327,7 @@ function getTodayTargets() {
 
 // ── Daily Summary ──
 function getTodayFoodLog() {
-  const today = new Date().toISOString().slice(0,10);
+  const today = localDateStr();
   const logs = DB.get('foodLogs', {});
   return logs[today] || { meals: { breakfast:[], lunch:[], dinner:[], snacks:[] }, water: 0 };
 }
@@ -5705,7 +5688,7 @@ function confirmLoadTemplate(templateKey) {
 
 function applyTemplate(templateKey, mode) {
   const tmpl = MEAL_PLAN_TEMPLATES[templateKey];
-  const today = foodSelectedDate || new Date().toISOString().slice(0,10);
+  const today = foodSelectedDate || localDateStr();
   const logs = DB.get('foodLogs', {});
   if (!logs[today]) logs[today] = {meals:{breakfast:[],lunch:[],dinner:[],snacks:[]},water:0};
 
@@ -5984,7 +5967,7 @@ function openAddMealToDay(mealId) {
   for (let i = -1; i <= 6; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
-    const dateStr = d.toISOString().slice(0,10);
+    const dateStr = localDateStr(d);
     const isSelected = dateStr === selectedDay;
 
     const btn = document.createElement('button');
@@ -6129,7 +6112,7 @@ function openQuickAddFood() {
   else if (hour >= 11 && hour < 15) afSelectedSlot = 'lunch';
   else if (hour >= 17 && hour < 21) afSelectedSlot = 'dinner';
   afSelectedCat = 'meat';
-  foodSelectedDate = new Date().toISOString().slice(0,10);
+  foodSelectedDate = localDateStr();
   ['af-name','af-serving','af-cal','af-protein','af-carbs','af-fat'].forEach(function(id){
     const el = document.getElementById(id); if (el) el.value = '';
   });
@@ -6797,22 +6780,7 @@ function saveMealFromBuilder() {
 }
 
 // ── Auto-push to Gist after food changes ──
-function autoSyncAfterFoodChange() {
-  const settings = DB.get('settings',{});
-  if (!settings.ghToken||!settings.gistId) return;
-  const state = getState();
-  const payload = {
-    sessions:state.sessions, programs:state.programs, prs:state.prs,
-    vault:state.vault, foodVault:getFoodVault(), savedMeals:getSavedMeals(),
-    philosophy:DB.get('philosophy',''), lastSync:new Date().toISOString()
-  };
-  fetch('https://api.github.com/gists/'+settings.gistId,{
-    method:'PATCH',
-    headers:{Authorization:'token '+settings.ghToken,'Content-Type':'application/json'},
-    body:JSON.stringify({files:{'forge_data.json':{content:JSON.stringify(payload)}}})
-  }).then(function(){setSyncStatus('synced','Auto-synced '+new Date().toLocaleTimeString());})
-    .catch(function(e){console.warn('Auto-sync failed:',e);});
-}
+function autoSyncAfterFoodChange() { scheduleAutoSync(); }
 
 
 
@@ -7115,7 +7083,13 @@ function saveMbNewFood() {
 // ============================================================
 // FOOD CALENDAR + MEAL PLANNER
 // ============================================================
-let foodSelectedDate = new Date().toISOString().slice(0,10); // YYYY-MM-DD
+let foodSelectedDate = localDateStr(); // YYYY-MM-DD
+let foodToday = foodSelectedDate;
+// If the app stayed open past midnight, move from yesterday's "today" to the new one
+function refreshFoodToday() {
+  const now = localDateStr();
+  if (now !== foodToday) { if (foodSelectedDate === foodToday) foodSelectedDate = now; foodToday = now; }
+}
 
 function renderFoodCalendar() {
   const strip = document.getElementById('food-week-strip');
@@ -7129,7 +7103,7 @@ function renderFoodCalendar() {
   for (let i = -3; i <= 6; i++) {
     const d = new Date(today);
     d.setDate(today.getDate() + i);
-    const dateStr = d.toISOString().slice(0,10);
+    const dateStr = localDateStr(d);
     const isToday = i === 0;
     const isSelected = dateStr === foodSelectedDate;
     const isPast = i < 0;
@@ -7179,7 +7153,7 @@ function renderFoodCalendar() {
   const labelEl = document.getElementById('food-selected-day-label');
   if (labelEl) {
     const sel = new Date(foodSelectedDate + 'T12:00:00');
-    const todayStr = new Date().toISOString().slice(0,10);
+    const todayStr = localDateStr();
     const diff = Math.round((new Date(foodSelectedDate) - new Date(todayStr)) / 86400000);
     let label = sel.toLocaleDateString('en-US', {weekday:'long', month:'short', day:'numeric'});
     if (diff === 0) label += '  —  TODAY';
@@ -7218,7 +7192,7 @@ function getSelectedDateTotals() {
 function renderFoodDaySummaryBar() {
   const targets = getTodayTargets();
   const totals = getSelectedDateTotals();
-  const todayStr = new Date().toISOString().slice(0,10);
+  const todayStr = localDateStr();
   const isToday = foodSelectedDate === todayStr;
 
   const badge = document.getElementById('food-day-type');
@@ -7332,14 +7306,15 @@ const SAVED_MEALS_SEED = [
 function getSavedMeals() {
   const stored = DB.get('savedMeals', null);
   if (!stored || !stored.length) {
-    DB.set('savedMeals', SAVED_MEALS_SEED);
-    return SAVED_MEALS_SEED;
+    const seeds = SAVED_MEALS_SEED.filter(function(m){return !syncDeleted('savedMeals', m.id);});
+    DB.set('savedMeals', seeds);
+    return seeds;
   }
   // Merge seed IDs not already stored
   const ids = new Set(stored.map(function(m){return m.id;}));
   const merged = stored.slice();
   SAVED_MEALS_SEED.forEach(function(seed) {
-    if (!ids.has(seed.id)) merged.push(seed);
+    if (!ids.has(seed.id) && !syncDeleted('savedMeals', seed.id)) merged.push(seed);
   });
   return merged;
 }
@@ -7353,7 +7328,7 @@ function logSavedMeal(mealId, targetMealSlot) {
   const meal = meals.find(function(m){return m.id === mealId;});
   if (!meal || !targetMealSlot) return;
 
-  const today = foodSelectedDate || new Date().toISOString().slice(0,10);
+  const today = foodSelectedDate || localDateStr();
   const logs = DB.get('foodLogs', {});
   if (!logs[today]) logs[today] = {meals:{breakfast:[],lunch:[],dinner:[],snacks:[]},water:0};
   if (!logs[today].meals[targetMealSlot]) logs[today].meals[targetMealSlot] = [];
@@ -7443,7 +7418,7 @@ function openSavedMealsPicker(targetMealSlot) {
       // Re-add all items from that past day's meal
       (function(dateItems) {
         card.onclick = function() {
-          const dateStr = foodSelectedDate || new Date().toISOString().slice(0,10);
+          const dateStr = foodSelectedDate || localDateStr();
           const logs2 = DB.get('foodLogs', {});
           if (!logs2[dateStr]) logs2[dateStr] = {meals:{breakfast:[],lunch:[],dinner:[],snacks:[]},water:0};
           dateItems.forEach(function(item) {
@@ -7526,14 +7501,15 @@ let activeFoodLogCat = null;
 function getFoodVault() {
   const stored = DB.get('foodVault', null);
   if (stored === null || stored.length === 0) {
-    DB.set('foodVault', FOOD_VAULT_SEED);
-    return FOOD_VAULT_SEED.slice();
+    const seeds = FOOD_VAULT_SEED.filter(function(f){return !syncDeleted('foodVault', f.id);});
+    DB.set('foodVault', seeds);
+    return seeds;
   }
   // Merge any new seed items not already stored
   const ids = new Set(stored.map(function(f){return f.id;}));
   const merged = stored.slice();
   FOOD_VAULT_SEED.forEach(function(seed){
-    if (!ids.has(seed.id)) merged.push(seed);
+    if (!ids.has(seed.id) && !syncDeleted('foodVault', seed.id)) merged.push(seed);
   });
   if (merged.length !== stored.length) DB.set('foodVault', merged);
   return merged;
@@ -7725,7 +7701,7 @@ function confirmDeleteMeal(meal) {
   const sel = new Date(foodSelectedDate + 'T12:00:00');
   const dateLabel = sel.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
 
-  if (confirm('Delete all ' + items.length + ' item' + (items.length>1?'s':'') + ' from ' + MEAL_LABELS[meal] + ' on ' + dateLabel + '?')) {
+  showConfirm('Clear ' + MEAL_LABELS[meal], 'Delete all ' + items.length + ' item' + (items.length>1?'s':'') + ' on ' + dateLabel + '?', () => {
     const logs = DB.get('foodLogs', {});
     if (logs[foodSelectedDate] && logs[foodSelectedDate].meals[meal]) {
       logs[foodSelectedDate].meals[meal] = [];
@@ -7735,14 +7711,14 @@ function confirmDeleteMeal(meal) {
       renderFoodDaySummaryBar();
       showToast(MEAL_LABELS[meal] + ' cleared');
     }
-  }
+  });
 }
 
 function renderFoodMeals() {
   const container = document.getElementById('food-meals-container');
   if (!container) return;
   const log = getSelectedDateFoodLog();
-  const todayStr = new Date().toISOString().slice(0,10);
+  const todayStr = localDateStr();
   const isFuture = foodSelectedDate > todayStr;
   const isPast = foodSelectedDate < todayStr;
   container.innerHTML = '';
@@ -8440,7 +8416,7 @@ function logManualEntry() {
 }
 
 function saveFoodLogEntry(meal, entry) {
-  const dateStr = (typeof foodSelectedDate !== 'undefined' ? foodSelectedDate : null) || new Date().toISOString().slice(0,10);
+  const dateStr = (typeof foodSelectedDate !== 'undefined' ? foodSelectedDate : null) || localDateStr();
   const logs = DB.get('foodLogs', {});
   if (!logs[dateStr]) logs[dateStr] = { meals:{breakfast:[],lunch:[],dinner:[],snacks:[]}, water:0 };
   if (!logs[dateStr].meals[meal]) logs[dateStr].meals[meal] = [];
@@ -8452,7 +8428,7 @@ function saveFoodLogEntry(meal, entry) {
 }
 
 function removeFoodLogItem(meal, idx) {
-  removeFoodLogItemByDate(meal, idx, new Date().toISOString().slice(0,10));
+  removeFoodLogItemByDate(meal, idx, localDateStr());
 }
 
 function removeFoodLogItemByDate(meal, idx, dateStr) {
@@ -8467,6 +8443,7 @@ function removeFoodLogItemByDate(meal, idx, dateStr) {
 
 // ── Main food page render ──
 function renderFoodPage() {
+  refreshFoodToday();
   renderFoodDaySummaryBar();
   renderFoodCalendar();
   renderSavedMealsList();
@@ -8680,10 +8657,10 @@ function runDataReset() {
       if (foodCats.includes(item.category)) return false;
       return true;
     });
-    DB.set('vault', clean);
+    DB.raw('vault', clean);
     // Also wipe foodVault and savedMeals so they re-seed fresh
-    DB.set('foodVault', null);
-    DB.set('savedMeals', null);
+    DB.raw('foodVault', null);
+    DB.raw('savedMeals', null);
     DB.set(CLEAN_KEY, true);
     console.log('FORGE: purged ' + (vault.length - clean.length) + ' food items from exercise vault. Clean: ' + clean.length + ' exercises.');
   }
@@ -8719,13 +8696,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Seed vault if empty — merges seed with any existing entries, no duplicates
   const existingVault = DB.get('vault', []);
-  if (existingVault.length === 0) {
-    DB.set('vault', VAULT_SEED);
-  } else {
-    const existingIds = new Set(existingVault.map(e => e.id));
-    const merged = [...existingVault, ...VAULT_SEED.filter(e => !existingIds.has(e.id))];
-    DB.set('vault', merged);
-  }
+  const existingIds = new Set(existingVault.map(e => e.id));
+  DB.set('vault', [...existingVault, ...VAULT_SEED.filter(e => !existingIds.has(e.id) && !syncDeleted('vault', e.id))]);
+
+  // Finish a sync that was interrupted last time, and catch up when back online or reopened
+  if (DB.get('syncPending', false)) scheduleAutoSync();
+  window.addEventListener('online', () => { if (DB.get('syncPending', false)) scheduleAutoSync(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    if (DB.get('syncPending', false)) scheduleAutoSync();
+    if (localDateStr() !== foodToday) { refreshFoodToday(); refreshVisiblePage(); }
+  });
 
   renderDashboard();
 
@@ -8754,39 +8735,84 @@ function saveAnthropicSettings() {
 // ============================================================
 // EXPORT / BACKUP
 // ============================================================
-function exportBackup() {
-  const data = {
-    _export_version: 1,
-    _exported_at: new Date().toISOString(),
-    _app: 'FORGE',
-    vault:       DB.get('vault', []),
-    foodVault:   DB.get('foodVault', []),
-    weightLog:   DB.get('weightLog', []),
-    foodLog:     DB.get('foodLog', {}),
-    workoutLog:  DB.get('workoutLog', {}),
-    programs:    DB.get('programs', []),
-    philosophy:  DB.get('philosophy', ''),
-    settings:    (function() {
-      const s = Object.assign({}, DB.get('settings', {}));
-      // Strip sensitive keys before download
-      delete s.ghToken;
-      delete s.anthropicKey;
-      return s;
-    })(),
-    lastSync:    DB.get('lastSync', null),
-  };
+function buildBackup() {
+  const data = syncReadLocal();
+  delete data.meta;
+  const settings = Object.assign({}, DB.get('settings', {}));
+  delete settings.ghToken; delete settings.anthropicKey; // never write keys to a file
+  return Object.assign({_app:'FORGE', _export_version:2, _exported_at:new Date().toISOString()}, data, {settings});
+}
 
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const url  = URL.createObjectURL(blob);
-  const ts   = new Date().toISOString().slice(0, 10);
-  const a    = document.createElement('a');
-  a.href     = url;
-  a.download = 'FORGE_backup_' + ts + '.json';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
-  showToast('Backup downloaded ✓');
+function backupCounts(d) {
+  const n = k => Object.keys(syncMap(k, d[k])).length;
+  return n('sessions') + ' workouts, ' + n('foodLogs') + ' food log entries, ' + n('weightLog') + ' weigh-ins, ' + n('savedMeals') + ' saved meals';
+}
+
+async function exportBackup() {
+  const data = buildBackup();
+  const name = 'FORGE_backup_' + localDateStr() + '.json';
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const done = () => { DB.raw('lastBackup', new Date().toISOString()); renderBackupInfo(); };
+  // On a phone the share sheet can save to Files, which is more reliable than a download from a Home Screen app
+  try {
+    const file = new File([blob], name, {type:'application/json'});
+    if (navigator.maxTouchPoints > 1 && navigator.canShare && navigator.canShare({files:[file]})) {
+      await navigator.share({files:[file]});
+      done(); showToast('Backup ready'); return;
+    }
+  } catch(e) {
+    if (e && e.name === 'AbortError') { showToast('Backup cancelled'); return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  done(); showToast('Backup downloaded');
+}
+
+function renderBackupInfo() {
+  const el = document.getElementById('backup-info');
+  if (!el) return;
+  const last = DB.get('lastBackup', null);
+  el.textContent = 'On this device: ' + backupCounts(syncReadLocal()) + '. ' + (last ? 'Last backup: ' + new Date(last).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) + '.' : 'No backup made yet.');
+}
+
+function onRestoreFile(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onerror = () => showToast('Could not read that file');
+  reader.onload = () => {
+    let d = null;
+    try { d = JSON.parse(reader.result); } catch(e) {}
+    if (!d || d._app !== 'FORGE' || !syncCheck(d)) { showToast('That is not a FORGE backup'); return; }
+    const when = d._exported_at ? ' from ' + new Date(d._exported_at).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'}) : '';
+    showConfirm('Restore backup' + when, 'It holds ' + backupCounts(d) + '. Restoring adds back anything missing here. It does not replace or delete what you already have.', () => restoreBackup(d));
+  };
+  reader.readAsText(file);
+}
+
+function restoreBackup(d) {
+  const local = syncReadLocal();
+  let added = 0, ok = true;
+  SYNC_LISTS.forEach(k => {
+    const L = syncMap(k, local[k]), B = syncMap(k, d[k]);
+    let changed = false;
+    Object.keys(B).forEach(id => {
+      if (!(id in L)) { L[id] = B[id]; added++; changed = true; }
+      else if (syncIsSeed(k, L[id]) && !syncIsSeed(k, B[id])) { L[id] = B[id]; added++; changed = true; }
+    });
+    if (changed) ok = DB.set(k, syncUnmap(k, L)) && ok;
+  });
+  if (d.prs) ok = DB.set('prs', mergePRs(local.prs, d.prs)) && ok;
+  SYNC_SINGLES.forEach(k => { if (!local[k] && d[k]) ok = DB.set(k, d[k]) && ok; });
+  const settings = DB.get('settings', {});
+  Object.entries(d.settings || {}).forEach(([k,v]) => { if (!settings[k] && k !== 'ghToken' && k !== 'anthropicKey') settings[k] = v; });
+  DB.set('settings', settings);
+  loadSettingsPage();
+  if (ok) showToast(added ? 'Restored ' + added + (added === 1 ? ' item' : ' items') : 'Nothing was missing');
 }
 
 // ============================================================
@@ -8978,8 +9004,10 @@ function updateBMIPreview() {
 function renderBodyPage() {
   // Set date default to today
   const dateEl = document.getElementById('body-date');
-  if (dateEl && !dateEl.value) {
-    dateEl.value = new Date().toISOString().slice(0, 10);
+  // Refresh an untouched date if the app stayed open past midnight
+  if (dateEl && (!dateEl.value || (dateEl.dataset.auto === dateEl.value && dateEl.value !== localDateStr()))) {
+    dateEl.value = localDateStr(); dateEl.dataset.auto = dateEl.value;
+    const t = document.getElementById('body-time'); if (t) t.value = '';
   }
   // Set time default to now (local)
   const timeEl = document.getElementById('body-time');
@@ -9047,7 +9075,7 @@ function getFilteredWeightLog() {
   if (bodyWindowDays === 0) return log;
   const cutoff = new Date();
   cutoff.setDate(cutoff.getDate() - bodyWindowDays);
-  const cutoffStr = cutoff.toISOString().slice(0, 10);
+  const cutoffStr = localDateStr(cutoff);
   return log.filter(function(e) { return e.date >= cutoffStr; });
 }
 
